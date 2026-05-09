@@ -79,6 +79,10 @@ CREATE DATABASE weather_forecast;
 mysql -u root -p weather_forecast < database/schema.sql
 ```
 
+Alternatively (MySQL Workbench):
+- Open the file `database/schema.sql`
+- Click "Execute" to run the script
+
 ---
 
 ### 3. Backend Setup (PHP)
