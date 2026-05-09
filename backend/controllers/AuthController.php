@@ -2,19 +2,62 @@
 // Authentication controller
 
 class AuthController {
-    public function login() {
-        // Placeholder for login logic
-        echo json_encode(['message' => 'Login endpoint']);
+    private $authService;
+    
+    public function __construct($pdo) {
+        $this->authService = new AuthService($pdo);
     }
 
     public function register() {
-        // Placeholder for registration logic
-        echo json_encode(['message' => 'Register endpoint']);
+        try {
+            $data = json_decode(file_get_contents('php://input'), true);
+            
+            if (!$data || !isset($data['username']) || !isset($data['email']) || !isset($data['password'])) {
+                Response::error('Missing required fields', 400);
+                return;
+            }
+            
+            $result = $this->authService->register($data);
+            Response::success($result, 'User registered successfully', 201);
+            
+        } catch (Exception $e) {
+            Response::error($e->getMessage(), 400);
+        }
+    }
+
+    public function login() {
+        try {
+            $data = json_decode(file_get_contents('php://input'), true);
+            
+            if (!$data || !isset($data['email']) || !isset($data['password'])) {
+                Response::error('Missing email or password', 400);
+                return;
+            }
+            
+            $result = $this->authService->authenticate($data);
+            Response::success($result, 'Login successful');
+            
+        } catch (Exception $e) {
+            Response::error($e->getMessage(), 401);
+        }
     }
 
     public function profile() {
-        // Placeholder for user profile
-        echo json_encode(['message' => 'User profile']);
+        try {
+            $headers = getallheaders();
+            $token = isset($headers['Authorization']) ? str_replace('Bearer ', '', $headers['Authorization']) : null;
+            
+            if (!$token) {
+                Response::error('No token provided', 401);
+                return;
+            }
+            
+            $user = $this->authService->getUserFromToken($token);
+            Response::success($user);
+            
+        } catch (Exception $e) {
+            Response::error($e->getMessage(), 401);
+        }
     }
 }
 ?>

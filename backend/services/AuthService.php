@@ -2,14 +2,128 @@
 // Authentication service
 
 class AuthService {
-    public function authenticate($credentials) {
-        // Placeholder for authentication logic
-        return ['user' => 'placeholder'];
+    private $userModel;
+    private $jwtSecret;
+    
+    public function __construct($pdo) {
+        $this->userModel = new User($pdo);
+        $this->jwtSecret = getenv('JWT_SECRET') ?: 'your_secret_key_change_this';
     }
 
     public function register($userData) {
-        // Placeholder for registration logic
-        return ['user' => 'placeholder'];
+        // Validate input
+        if (strlen($userData['password']) < 6) {
+            throw new Exception('Password must be at least 6 characters');
+        }
+        
+        if (!filter_var($userData['email'], FILTER_VALIDATE_EMAIL)) {
+            throw new Exception('Invalid email format');
+        }
+        
+        // Check if user exists
+        if ($this->userModel->findByEmail($userData['email'])) {
+            throw new Exception('Email already registered');
+        }
+        
+        if ($this->userModel->findByUsername($userData['username'])) {
+            throw new Exception('Username already taken');
+        }
+        
+        // Hash password
+        $userData['password_hash'] = password_hash($userData['password'], PASSWORD_DEFAULT);
+        unset($userData['password']);
+        
+        // Create user
+        $userId = $this->userModel->create($userData);
+        $user = $this->userModel->findById($userId);
+        
+        // Generate token
+        $token = $this->generateToken($user);
+        
+        return [
+            'user' => [
+                'id' => $user['id'],
+                'username' => $user['username'],
+                'email' => $user['email']
+            ],
+            'token' => $token
+        ];
+    }
+
+    public function authenticate($credentials) {
+        $user = $this->userModel->findByEmail($credentials['email']);
+        
+        if (!$user) {
+            throw new Exception('Invalid credentials');
+        }
+        
+        if (!password_verify($credentials['password'], $user['password_hash'])) {
+            throw new Exception('Invalid credentials');
+        }
+        
+        $token = $this->generateToken($user);
+        
+        return [
+            'user' => [
+                'id' => $user['id'],
+                'username' => $user['username'],
+                'email' => $user['email']
+            ],
+            'token' => $token
+        ];
+    }
+    
+    public function getUserFromToken($token) {
+        $payload = $this->verifyToken($token);
+        $user = $this->userModel->findById($payload['user_id']);
+        
+        if (!$user) {
+            throw new Exception('User not found');
+        }
+        
+        return [
+            'id' => $user['id'],
+            'username' => $user['username'],
+            'email' => $user['email']
+        ];
+    }
+    
+    private function generateToken($user) {
+        $header = base64_encode(json_encode(['alg' => 'HS256', 'typ' => 'JWT']));
+        $payload = base64_encode(json_encode([
+            'user_id' => $user['id'],
+            'email' => $user['email'],
+            'exp' => time() + (60 * 60 * 24) // 24 hours
+        ]));
+        
+        $signature = hash_hmac('sha256', "$header.$payload", $this->jwtSecret, true);
+        $signature = base64_encode($signature);
+        
+        return "$header.$payload.$signature";
+    }
+    
+    private function verifyToken($token) {
+        $parts = explode('.', $token);
+        
+        if (count($parts) !== 3) {
+            throw new Exception('Invalid token format');
+        }
+        
+        list($header, $payload, $signature) = $parts;
+        
+        $validSignature = base64_encode(hash_hmac('sha256', "$header.$payload", $this->jwtSecret, true));
+        
+        if ($signature !== $validSignature) {
+            throw new Exception('Invalid token signature');
+        }
+        
+        $payloadData = json_decode(base64_decode($payload), true);
+        
+        if ($payloadData['exp'] < time()) {
+            throw new Exception('Token expired');
+        }
+        
+        return $payloadData;
     }
 }
 ?>
