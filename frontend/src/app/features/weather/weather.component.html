@@ -1,0 +1,134 @@
+<div class="weather-container">
+  <div class="weather-header">
+    <h1>Weather Forecast</h1>
+    
+    <!-- Search Bar -->
+    <div class="search-container">
+      <input
+        type="text"
+        [(ngModel)]="searchCity"
+        (keyup.enter)="onSearch()"
+        placeholder="Search city..."
+        class="search-input"
+      />
+      <button (click)="onSearch()" [disabled]="!searchCity.trim() || isLoading" class="search-button">
+        Search
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading">
+    <div class="spinner"></div>
+    <p>Loading weather data...</p>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="errorMessage && !isLoading" class="error-message">
+    <p>{{ errorMessage }}</p>
+    <button (click)="loadWeather(defaultCity)" class="retry-button">Try Again</button>
+  </div>
+
+  <!-- Weather Data -->
+  <div *ngIf="weatherData && !isLoading" class="weather-content">
+    <!-- Main Weather Card -->
+    <div class="weather-card main-card">
+      <div class="location">
+        <h2>{{ weatherData.city }}, {{ weatherData.country }}</h2>
+        <p class="description">{{ weatherData.description }}</p>
+      </div>
+
+      <div class="temperature-section">
+        <img 
+          [src]="getWeatherIcon(weatherData.icon)" 
+          [alt]="weatherData.description"
+          class="weather-icon-large"
+        />
+        <div class="temperature-main">
+          <span class="temp-value" [style.color]="getTemperatureColor(weatherData.temperature)">
+            {{ weatherData.temperature }}°C
+          </span>
+          <p class="feels-like">Feels like {{ weatherData.feels_like }}°C</p>
+        </div>
+      </div>
+
+      <div class="temp-range">
+        <span class="temp-min">
+          <i class="arrow-down">↓</i> {{ weatherData.temp_min }}°C
+        </span>
+        <span class="temp-max">
+          <i class="arrow-up">↑</i> {{ weatherData.temp_max }}°C
+        </span>
+      </div>
+    </div>
+
+    <!-- Weather Details Grid -->
+    <div class="weather-details-grid">
+      <!-- Humidity -->
+      <div class="detail-card">
+        <div class="detail-icon">💧</div>
+        <div class="detail-content">
+          <p class="detail-label">Humidity</p>
+          <p class="detail-value">{{ weatherData.humidity }}%</p>
+        </div>
+      </div>
+
+      <!-- Wind Speed -->
+      <div class="detail-card">
+        <div class="detail-icon">💨</div>
+        <div class="detail-content">
+          <p class="detail-label">Wind Speed</p>
+          <p class="detail-value">{{ weatherData.wind_speed }} m/s</p>
+          <p class="detail-sub" *ngIf="weatherData.wind_deg !== null">
+            {{ getWindDirection(weatherData.wind_deg) }}
+          </p>
+        </div>
+      </div>
+
+      <!-- Pressure -->
+      <div class="detail-card">
+        <div class="detail-icon">🌡️</div>
+        <div class="detail-content">
+          <p class="detail-label">Pressure</p>
+          <p class="detail-value">{{ weatherData.pressure }} hPa</p>
+        </div>
+      </div>
+
+      <!-- Clouds -->
+      <div class="detail-card">
+        <div class="detail-icon">☁️</div>
+        <div class="detail-content">
+          <p class="detail-label">Cloudiness</p>
+          <p class="detail-value">{{ weatherData.clouds }}%</p>
+        </div>
+      </div>
+
+      <!-- Visibility -->
+      <div class="detail-card" *ngIf="weatherData.visibility">
+        <div class="detail-icon">👁️</div>
+        <div class="detail-content">
+          <p class="detail-label">Visibility</p>
+          <p class="detail-value">{{ (weatherData.visibility / 1000).toFixed(1) }} km</p>
+        </div>
+      </div>
+
+      <!-- Sunrise -->
+      <div class="detail-card">
+        <div class="detail-icon">🌅</div>
+        <div class="detail-content">
+          <p class="detail-label">Sunrise</p>
+          <p class="detail-value">{{ formatTime(weatherData.sunrise) }}</p>
+        </div>
+      </div>
+
+      <!-- Sunset -->
+      <div class="detail-card">
+        <div class="detail-icon">🌇</div>
+        <div class="detail-content">
+          <p class="detail-label">Sunset</p>
+          <p class="detail-value">{{ formatTime(weatherData.sunset) }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

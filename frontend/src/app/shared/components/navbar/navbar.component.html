@@ -3,6 +3,7 @@
     <h1>Weather Forecast System</h1>
   </div>
   <div class="navbar-links">
+    <a routerLink="/weather" routerLinkActive="active">Weather</a>
     <ng-container *ngIf="!isAuthenticated()">
       <a routerLink="/login" routerLinkActive="active">Login</a>
       <a routerLink="/register" routerLinkActive="active">Register</a>
