@@ -1,56 +1,122 @@
-<div class="register-container">
-  <h2>Register</h2>
-  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
-    <div class="form-group">
-      <label for="username">Username:</label>
-      <input
-        type="text"
-        id="username"
-        formControlName="username"
-        placeholder="Enter your username"
-      />
-      <div *ngIf="username?.invalid && username?.touched" class="error">
-        <span *ngIf="username?.errors?.['required']">Username is required</span>
-        <span *ngIf="username?.errors?.['minlength']">Username must be at least 2 characters</span>
+<!-- Página de Registo Profissional -->
+<div class="auth-page">
+  <div class="auth-container">
+    
+    <!-- Auth Card -->
+    <div class="auth-card">
+      
+      <!-- Header -->
+      <div class="auth-header">
+        <div class="brand-logo">
+          <svg class="logo-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+          </svg>
+          <span class="logo-text">Weather Forecast</span>
+        </div>
+        <h1 class="auth-title">Criar Conta</h1>
+        <p class="auth-subtitle">Registe-se para aceder ao painel meteorológico</p>
       </div>
+
+      <!-- Register Form -->
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="auth-form">
+        
+        <!-- Username Field -->
+        <div class="form-group">
+          <label for="username" class="form-label">Nome de Utilizador</label>
+          <input
+            type="text"
+            id="username"
+            formControlName="username"
+            class="form-input"
+            placeholder="Escolha um nome de utilizador"
+            [class.error]="username?.invalid && username?.touched"
+          />
+          <div *ngIf="username?.invalid && username?.touched" class="form-error">
+            <span *ngIf="username?.errors?.['required']">Nome de utilizador é obrigatório</span>
+            <span *ngIf="username?.errors?.['minlength']">Mínimo de 3 caracteres</span>
+          </div>
+        </div>
+
+        <!-- Email Field -->
+        <div class="form-group">
+          <label for="email" class="form-label">Email</label>
+          <input
+            type="email"
+            id="email"
+            formControlName="email"
+            class="form-input"
+            placeholder="Digite o seu email"
+            [class.error]="email?.invalid && email?.touched"
+          />
+          <div *ngIf="email?.invalid && email?.touched" class="form-error">
+            <span *ngIf="email?.errors?.['required']">Email é obrigatório</span>
+            <span *ngIf="email?.errors?.['email']">Digite um email válido</span>
+          </div>
+        </div>
+
+        <!-- Password Field -->
+        <div class="form-group">
+          <label for="password" class="form-label">Palavra-passe</label>
+          <input
+            type="password"
+            id="password"
+            formControlName="password"
+            class="form-input"
+            placeholder="Crie uma palavra-passe"
+            [class.error]="password?.invalid && password?.touched"
+          />
+          <div *ngIf="password?.invalid && password?.touched" class="form-error">
+            <span *ngIf="password?.errors?.['required']">Palavra-passe é obrigatória</span>
+            <span *ngIf="password?.errors?.['minlength']">Mínimo de 6 caracteres</span>
+          </div>
+        </div>
+
+        <!-- Confirm Password Field -->
+        <div class="form-group">
+          <label for="confirmPassword" class="form-label">Confirmar Palavra-passe</label>
+          <input
+            type="password"
+            id="confirmPassword"
+            formControlName="confirmPassword"
+            class="form-input"
+            placeholder="Confirme a palavra-passe"
+            [class.error]="confirmPassword?.invalid && confirmPassword?.touched"
+          />
+          <div *ngIf="confirmPassword?.invalid && confirmPassword?.touched" class="form-error">
+            <span *ngIf="confirmPassword?.errors?.['required']">Confirmação é obrigatória</span>
+          </div>
+          <div *ngIf="registerForm.errors?.['passwordsMismatch'] && confirmPassword?.touched" class="form-error">
+            <span>As palavras-passe não coincidem</span>
+          </div>
+        </div>
+
+        <!-- Error Message -->
+        <div *ngIf="errorMessage" class="alert-error">
+          {{ errorMessage }}
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn-primary btn-full" [disabled]="registerForm.invalid || isLoading">
+          <span *ngIf="!isLoading">Criar Conta</span>
+          <span *ngIf="isLoading">A criar conta...</span>
+        </button>
+
+        <!-- Login Link -->
+        <p class="auth-footer">
+          Já tem uma conta? 
+          <a routerLink="/auth/login" class="auth-link">Entrar</a>
+        </p>
+      </form>
+
     </div>
 
-    <div class="form-group">
-      <label for="email">Email:</label>
-      <input
-        type="email"
-        id="email"
-        formControlName="email"
-        placeholder="Enter your email"
-      />
-      <div *ngIf="email?.invalid && email?.touched" class="error">
-        <span *ngIf="email?.errors?.['required']">Email is required</span>
-        <span *ngIf="email?.errors?.['email']">Please enter a valid email</span>
-      </div>
-    </div>
+    <!-- Back to Home -->
+    <a routerLink="/" class="back-link">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+      </svg>
+      <span>Voltar ao Início</span>
+    </a>
 
-    <div class="form-group">
-      <label for="password">Password:</label>
-      <input
-        type="password"
-        id="password"
-        formControlName="password"
-        placeholder="Enter your password"
-      />
-      <div *ngIf="password?.invalid && password?.touched" class="error">
-        <span *ngIf="password?.errors?.['required']">Password is required</span>
-        <span *ngIf="password?.errors?.['minlength']">Password must be at least 6 characters</span>
-      </div>
-    </div>
-
-    <button type="submit" [disabled]="registerForm.invalid || isLoading">
-      {{ isLoading ? 'Registering...' : 'Register' }}
-    </button>
-
-    <div *ngIf="errorMessage" class="error-message">
-      {{ errorMessage }}
-    </div>
-  </form>
-
-  <p>Already have an account? <a routerLink="/login">Login here</a></p>
+  </div>
 </div>

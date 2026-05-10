@@ -1,5 +1,8 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { WeatherService, WeatherData } from '../../core/services/weather.service';
+import { FavoriteService } from '../../core/services/favorite.service';
+import { HistoryService } from '../../core/services/history.service';
 
 @Component({
   selector: 'app-weather',
@@ -13,10 +16,23 @@ export class WeatherComponent implements OnInit {
   searchCity = '';
   defaultCity = 'Luanda';
 
-  constructor(private weatherService: WeatherService) { }
+  constructor(
+    private weatherService: WeatherService,
+    private favoriteService: FavoriteService,
+    private historyService: HistoryService,
+    private route: ActivatedRoute
+  ) { }
 
   ngOnInit(): void {
-    this.loadWeather(this.defaultCity);
+    // Check if there's a city parameter from query params
+    this.route.queryParams.subscribe(params => {
+      const city = params['city'];
+      if (city) {
+        this.loadWeather(city);
+      } else {
+        this.loadWeather(this.defaultCity);
+      }
+    });
   }
 
   onSearch(): void {
@@ -36,6 +52,11 @@ export class WeatherComponent implements OnInit {
         if (response.success && response.data) {
           this.weatherData = response.data;
           this.searchCity = '';
+          
+          // Auto-save to history
+          this.historyService.addToHistory(city).subscribe({
+            error: (error) => console.error('Failed to save to history:', error)
+          });
         }
       },
       error: (error) => {
@@ -44,6 +65,22 @@ export class WeatherComponent implements OnInit {
         console.error('Weather error:', error);
       }
     });
+  }
+
+  addToFavorites(): void {
+    if (this.weatherData) {
+      this.favoriteService.addFavorite(this.weatherData.city).subscribe({
+        next: (response) => {
+          if (response.success) {
+            alert('✅ Added to favorites!');
+          }
+        },
+        error: (error) => {
+          const errorMsg = error.error?.error || 'Failed to add favorite';
+          alert('❌ ' + errorMsg);
+        }
+      });
+    }
   }
 
   getWeatherIcon(icon: string): string {

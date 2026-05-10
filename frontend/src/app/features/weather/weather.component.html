@@ -36,6 +36,9 @@
       <div class="location">
         <h2>{{ weatherData.city }}, {{ weatherData.country }}</h2>
         <p class="description">{{ weatherData.description }}</p>
+        <button (click)="addToFavorites()" class="favorite-btn" title="Add to favorites">
+          ⭐ Add to Favorites
+        </button>
       </div>
 
       <div class="temperature-section">

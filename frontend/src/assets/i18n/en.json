@@ -1,0 +1,134 @@
+{
+  "common": {
+    "appName": "Weather Forecast",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "warning": "Warning",
+    "search": "Search",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "close": "Close",
+    "submit": "Submit",
+    "back": "Back",
+    "language": "Language"
+  },
+  "navigation": {
+    "home": "Home",
+    "dashboard": "Dashboard",
+    "weather": "Weather",
+    "favorites": "Favorites",
+    "history": "History",
+    "settings": "Settings",
+    "logout": "Sign Out",
+    "login": "Sign In",
+    "register": "Sign Up"
+  },
+  "landing": {
+    "hero": {
+      "title": "Real-time Weather Intelligence",
+      "subtitle": "Get accurate, real-time weather data from anywhere in the world. Your personal weather dashboard awaits.",
+      "cta_primary": "Get Started Free",
+      "cta_secondary": "Sign In"
+    },
+    "features": {
+      "title": "Powerful Features",
+      "subtitle": "Everything you need for comprehensive weather tracking"
+    },
+    "benefits": {
+      "title": "Why Choose Weather Forecast?",
+      "subtitle": "Built with modern technology and designed for the best user experience"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Welcome Back",
+      "subtitle": "Sign in to access your weather dashboard",
+      "email": "Email",
+      "password": "Password",
+      "rememberMe": "Remember me",
+      "forgotPassword": "Forgot password?",
+      "submit": "Sign In",
+      "noAccount": "Don't have an account?",
+      "createOne": "Create one"
+    },
+    "register": {
+      "title": "Create Account",
+      "subtitle": "Join us and start exploring the weather",
+      "email": "Email",
+      "password": "Password",
+      "confirmPassword": "Confirm Password",
+      "name": "Full Name",
+      "submit": "Sign Up",
+      "haveAccount": "Already have an account?",
+      "login": "Sign In"
+    },
+    "errors": {
+      "emailRequired": "Email is required",
+      "emailInvalid": "Email is invalid",
+      "passwordRequired": "Password is required",
+      "passwordMinLength": "Password must be at least 6 characters",
+      "passwordMismatch": "Passwords do not match",
+      "invalidCredentials": "Invalid email or password"
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "Welcome! Here's your weather overview",
+    "currentWeather": "Current Weather",
+    "favorites": "Favorites",
+    "recentSearches": "Recent Searches",
+    "noFavorites": "No favorites yet",
+    "noSearches": "No recent searches",
+    "searchWeather": "Search Weather",
+    "feelsLike": "Feels Like",
+    "humidity": "Humidity",
+    "windSpeed": "Wind Speed",
+    "visibility": "Visibility",
+    "pressure": "Pressure"
+  },
+  "weather": {
+    "search": "Search Cities",
+    "noResults": "No results found",
+    "addToFavorites": "Add to Favorites",
+    "removeFromFavorites": "Remove from Favorites",
+    "forecast": "Forecast",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "thisWeek": "This Week",
+    "details": "Details"
+  },
+  "favorites": {
+    "title": "Favorite Locations",
+    "empty": "No favorite locations yet",
+    "add": "Add Favorite",
+    "remove": "Remove",
+    "edit": "Edit"
+  },
+  "history": {
+    "title": "Search History",
+    "empty": "No recent searches",
+    "clearAll": "Clear All",
+    "viewDetails": "View Details"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "theme": "Theme",
+    "temperature": "Temperature Unit",
+    "celsius": "Celsius",
+    "fahrenheit": "Fahrenheit",
+    "darkMode": "Dark Mode",
+    "lightMode": "Light Mode"
+  },
+  "messages": {
+    "loading": "Loading data...",
+    "error": "Something went wrong. Please try again.",
+    "success": "Operation completed successfully",
+    "saved": "Saved successfully",
+    "deleted": "Deleted successfully",
+    "notFound": "Not found"
+  }
+}

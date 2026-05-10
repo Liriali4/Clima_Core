@@ -69,6 +69,10 @@ export class WeatherService {
     return this.apiService.get<WeatherResponse>(`/weather/current?city=${encodeURIComponent(city)}`);
   }
 
+  getWeatherByCoordinates(lat: number, lon: number): Observable<WeatherResponse> {
+    return this.apiService.get<WeatherResponse>(`/weather/current?lat=${lat}&lon=${lon}`);
+  }
+
   getForecast(city: string, days: number = 5): Observable<ForecastResponse> {
     return this.apiService.get<ForecastResponse>(`/weather/forecast?city=${encodeURIComponent(city)}&days=${days}`);
   }

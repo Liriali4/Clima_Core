@@ -2,15 +2,59 @@
 // Authentication middleware
 
 class AuthMiddleware {
+    private $jwtSecret;
+    
+    public function __construct() {
+        $this->jwtSecret = getenv('JWT_SECRET') ?: 'your_secret_key_change_this';
+    }
+    
     public function handle() {
-        // Placeholder for JWT token validation
         $headers = getallheaders();
+        
         if (!isset($headers['Authorization'])) {
-            http_response_code(401);
-            echo json_encode(['error' => 'Unauthorized']);
+            Response::error('No token provided', 401);
             exit;
         }
-        // Validate token logic here
+        
+        $token = str_replace('Bearer ', '', $headers['Authorization']);
+        
+        try {
+            $payload = $this->verifyToken($token);
+            // Store user ID in global for use in controllers
+            $_SESSION['user_id'] = $payload['user_id'];
+            return $payload;
+        } catch (Exception $e) {
+            Response::error($e->getMessage(), 401);
+            exit;
+        }
+    }
+    
+    private function verifyToken($token) {
+        $parts = explode('.', $token);
+        
+        if (count($parts) !== 3) {
+            throw new Exception('Invalid token format');
+        }
+        
+        list($header, $payload, $signature) = $parts;
+        
+        $validSignature = base64_encode(hash_hmac('sha256', "$header.$payload", $this->jwtSecret, true));
+        
+        if ($signature !== $validSignature) {
+            throw new Exception('Invalid token signature');
+        }
+        
+        $payloadData = json_decode(base64_decode($payload), true);
+        
+        if ($payloadData['exp'] < time()) {
+            throw new Exception('Token expired');
+        }
+        
+        return $payloadData;
+    }
+    
+    public static function getUserId() {
+        return isset($_SESSION['user_id']) ? $_SESSION['user_id'] : null;
     }
 }
 ?>

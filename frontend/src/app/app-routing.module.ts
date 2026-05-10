@@ -1,17 +1,25 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { LandingComponent } from './features/landing/landing.component';
 import { LoginComponent } from './features/auth/login/login.component';
 import { RegisterComponent } from './features/auth/register/register.component';
 import { DashboardComponent } from './features/dashboard/dashboard.component';
 import { WeatherComponent } from './features/weather/weather.component';
+import { FavoritesComponent } from './features/favorites/favorites.component';
+import { HistoryComponent } from './features/history/history.component';
+import { AuthGuard } from './core/auth/auth.guard';
 
 const routes: Routes = [
-  { path: '', redirectTo: '/weather', pathMatch: 'full' },
-  { path: 'login', component: LoginComponent },
-  { path: 'register', component: RegisterComponent },
-  { path: 'dashboard', component: DashboardComponent },
-  { path: 'weather', component: WeatherComponent },
-  { path: '**', redirectTo: '/weather' }
+  { path: '', component: LandingComponent },
+  { path: 'auth/login', component: LoginComponent },
+  { path: 'auth/register', component: RegisterComponent },
+  { path: 'login', redirectTo: '/auth/login', pathMatch: 'full' },
+  { path: 'register', redirectTo: '/auth/register', pathMatch: 'full' },
+  { path: 'dashboard', component: DashboardComponent, canActivate: [AuthGuard] },
+  { path: 'weather', component: WeatherComponent, canActivate: [AuthGuard] },
+  { path: 'favorites', component: FavoritesComponent, canActivate: [AuthGuard] },
+  { path: 'history', component: HistoryComponent, canActivate: [AuthGuard] },
+  { path: '**', redirectTo: '/' }
 ];
 
 @NgModule({

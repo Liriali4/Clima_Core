@@ -1,0 +1,134 @@
+{
+  "common": {
+    "appName": "Previsão do Tempo",
+    "loading": "Carregando...",
+    "error": "Erro",
+    "success": "Sucesso",
+    "warning": "Aviso",
+    "search": "Pesquisar",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "close": "Fechar",
+    "submit": "Enviar",
+    "back": "Voltar",
+    "language": "Idioma"
+  },
+  "navigation": {
+    "home": "Início",
+    "dashboard": "Painel",
+    "weather": "Clima",
+    "favorites": "Favoritos",
+    "history": "Histórico",
+    "settings": "Definições",
+    "logout": "Sair",
+    "login": "Entrar",
+    "register": "Registar"
+  },
+  "landing": {
+    "hero": {
+      "title": "Previsão de Tempo em Tempo Real",
+      "subtitle": "Obtenha informações meteorológicas precisas de qualquer lugar no mundo. Seu painel de controlo de clima pessoal awaits.",
+      "cta_primary": "Começar Grátis",
+      "cta_secondary": "Entrar"
+    },
+    "features": {
+      "title": "Recursos Poderosos",
+      "subtitle": "Tudo o que precisa para rastreamento meteorológico abrangente"
+    },
+    "benefits": {
+      "title": "Por que Escolher Previsão do Tempo?",
+      "subtitle": "Criado com tecnologia moderna e design para a melhor experiência do utilizador"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Bem-vindo de Volta",
+      "subtitle": "Entre para aceder ao seu painel meteorológico",
+      "email": "Email",
+      "password": "Palavra-passe",
+      "rememberMe": "Lembrar-me",
+      "forgotPassword": "Esqueceu a palavra-passe?",
+      "submit": "Entrar",
+      "noAccount": "Não tem uma conta?",
+      "createOne": "Criar uma"
+    },
+    "register": {
+      "title": "Criar Conta",
+      "subtitle": "Junte-se a nós e comece a explorar o clima",
+      "email": "Email",
+      "password": "Palavra-passe",
+      "confirmPassword": "Confirmar Palavra-passe",
+      "name": "Nome Completo",
+      "submit": "Registar",
+      "haveAccount": "Já tem uma conta?",
+      "login": "Entre"
+    },
+    "errors": {
+      "emailRequired": "Email é obrigatório",
+      "emailInvalid": "Email inválido",
+      "passwordRequired": "Palavra-passe é obrigatória",
+      "passwordMinLength": "Palavra-passe deve ter no mínimo 6 caracteres",
+      "passwordMismatch": "Palavras-passe não coincidem",
+      "invalidCredentials": "Email ou palavra-passe inválidos"
+    }
+  },
+  "dashboard": {
+    "title": "Painel de Controlo",
+    "subtitle": "Bem-vindo! Aqui está a sua visão geral meteorológica",
+    "currentWeather": "Clima Atual",
+    "favorites": "Favoritos",
+    "recentSearches": "Pesquisas Recentes",
+    "noFavorites": "Nenhum favorito ainda",
+    "noSearches": "Nenhuma pesquisa recente",
+    "searchWeather": "Pesquisar Clima",
+    "feelsLike": "Sensação Térmica",
+    "humidity": "Humidade",
+    "windSpeed": "Velocidade do Vento",
+    "visibility": "Visibilidade",
+    "pressure": "Pressão"
+  },
+  "weather": {
+    "search": "Pesquisar Cidades",
+    "noResults": "Nenhum resultado encontrado",
+    "addToFavorites": "Adicionar aos Favoritos",
+    "removeFromFavorites": "Remover dos Favoritos",
+    "forecast": "Previsão",
+    "today": "Hoje",
+    "tomorrow": "Amanhã",
+    "thisWeek": "Esta Semana",
+    "details": "Detalhes"
+  },
+  "favorites": {
+    "title": "Localizações Favoritas",
+    "empty": "Nenhuma localização favorita ainda",
+    "add": "Adicionar Favorito",
+    "remove": "Remover",
+    "edit": "Editar"
+  },
+  "history": {
+    "title": "Histórico de Pesquisas",
+    "empty": "Nenhuma pesquisa recente",
+    "clearAll": "Limpar Tudo",
+    "viewDetails": "Ver Detalhes"
+  },
+  "settings": {
+    "title": "Definições",
+    "language": "Idioma",
+    "theme": "Tema",
+    "temperature": "Unidade de Temperatura",
+    "celsius": "Celsius",
+    "fahrenheit": "Fahrenheit",
+    "darkMode": "Modo Escuro",
+    "lightMode": "Modo Claro"
+  },
+  "messages": {
+    "loading": "Carregando dados...",
+    "error": "Algo correu mal. Por favor tente novamente.",
+    "success": "Operação realizada com sucesso",
+    "saved": "Guardado com sucesso",
+    "deleted": "Eliminado com sucesso",
+    "notFound": "Não encontrado"
+  }
+}

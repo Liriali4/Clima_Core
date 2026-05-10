@@ -12,6 +12,7 @@ export class LoginComponent {
   loginForm: FormGroup;
   isLoading = false;
   errorMessage = '';
+  rememberMe = false;
 
   constructor(
     private fb: FormBuilder,
@@ -20,8 +21,16 @@ export class LoginComponent {
   ) {
     this.loginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, Validators.minLength(6)]]
+      password: ['', [Validators.required, Validators.minLength(6)]],
+      rememberMe: [false]
     });
+
+    // Load saved email if remember me was checked
+    const savedEmail = localStorage.getItem('rememberedEmail');
+    if (savedEmail) {
+      this.loginForm.patchValue({ email: savedEmail, rememberMe: true });
+      this.rememberMe = true;
+    }
   }
 
   onSubmit(): void {
@@ -29,15 +38,29 @@ export class LoginComponent {
       this.isLoading = true;
       this.errorMessage = '';
 
-      this.authService.login(this.loginForm.value).subscribe({
+      const { rememberMe, ...credentials } = this.loginForm.value;
+
+      // Save email if remember me is checked
+      if (rememberMe) {
+        localStorage.setItem('rememberedEmail', credentials.email);
+      } else {
+        localStorage.removeItem('rememberedEmail');
+      }
+
+      this.authService.login(credentials).subscribe({
         next: (response) => {
           this.isLoading = false;
           this.router.navigate(['/dashboard']);
         },
         error: (error) => {
           this.isLoading = false;
-          this.errorMessage = 'Login failed. Please check your credentials.';
+          this.errorMessage = error.error?.error || 'Invalid email or password. Please try again.';
         }
+      });
+    } else {
+      // Mark all fields as touched to show validation errors
+      Object.keys(this.loginForm.controls).forEach(key => {
+        this.loginForm.get(key)?.markAsTouched();
       });
     }
   }

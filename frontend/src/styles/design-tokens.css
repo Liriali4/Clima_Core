@@ -1,0 +1,194 @@
+/* ============================================
+   WEATHER FORECAST - DESIGN SYSTEM TOKENS
+   Professional, Minimal, Elegant UI/UX
+   Inspired by: Linear, Notion, GitHub, Vercel, Stripe
+   ============================================ */
+
+:root {
+  /* ===== COLOR PALETTE - LIGHT MODE ===== */
+  
+  /* Primary - Professional Blue (Minimal, not vibrant) */
+  --color-primary-50: #f0f4f9;
+  --color-primary-100: #e1e8f0;
+  --color-primary-200: #c2d0e1;
+  --color-primary-300: #a3b8d1;
+  --color-primary-400: #5a7f99;
+  --color-primary-500: #3b5998;
+  --color-primary-600: #2d4573;
+  --color-primary-700: #1f2f52;
+  --color-primary-800: #152038;
+  --color-primary-900: #0f1823;
+  
+  /* Semantic Colors */
+  --color-success: #059669;
+  --color-warning: #d97706;
+  --color-error: #dc2626;
+  --color-info: #0284c7;
+  
+  /* Neutrals - Clean & Professional */
+  --color-gray-50: #fafafa;
+  --color-gray-100: #f5f5f5;
+  --color-gray-150: #eeeeee;
+  --color-gray-200: #e5e5e5;
+  --color-gray-300: #d4d4d4;
+  --color-gray-400: #a3a3a3;
+  --color-gray-500: #737373;
+  --color-gray-600: #525252;
+  --color-gray-700: #404040;
+  --color-gray-800: #262626;
+  --color-gray-900: #171717;
+  
+  /* Background & Surface - Light Mode */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f9fafb;
+  --bg-tertiary: #f3f4f6;
+  --bg-overlay: rgba(0, 0, 0, 0.5);
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-secondary: #f9fafb;
+  
+  /* Text Colors */
+  --text-primary: #0f1419;
+  --text-secondary: #626569;
+  --text-tertiary: #8b8d91;
+  --text-quaternary: #a8abaF;
+  --text-inverse: #ffffff;
+  
+  /* Border Colors */
+  --border-light: #e5e5e5;
+  --border-medium: #d4d4d4;
+  --border-dark: #a3a3a3;
+  
+  /* Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+  
+  /* ===== TYPOGRAPHY ===== */
+  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Poppins', 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  
+  /* Font Sizes */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.25rem;      /* 20px */
+  --text-2xl: 1.5rem;      /* 24px */
+  --text-3xl: 1.875rem;    /* 30px */
+  --text-4xl: 2.25rem;     /* 36px */
+  --text-5xl: 3rem;        /* 48px */
+  --text-6xl: 3.75rem;     /* 60px */
+  --text-7xl: 4.5rem;      /* 72px */
+  
+  /* Font Weights */
+  --font-light: 300;
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  --font-extrabold: 800;
+  
+  /* Line Heights */
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.75;
+  
+  /* ===== SPACING ===== */
+  --space-1: 0.25rem;   /* 4px */
+  
+  /* Font Weights */
+  --font-light: 300;
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  --font-extrabold: 800;
+  
+  /* Line Heights */
+  --leading-tight: 1.2;
+  --leading-tight-plus: 1.3;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.6;
+  --leading-loose: 1.8;
+  
+  /* Letter Spacing */
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.02em;
+  
+  /* ===== SHADOWS - Subtle & Professional ===== */
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+  --shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.05);
+  
+  /* ===== BORDER RADIUS - Subtle ===== */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-full: 9999px;
+  
+  /* ===== TRANSITIONS ===== */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* ===== Z-INDEX ===== */
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-fixed: 1030;
+  --z-modal-backdrop: 1040;
+  --z-modal: 1050;
+  --z-popover: 1060;
+  --z-tooltip: 1070;
+}
+
+/* ===== DARK MODE - Professional ===== */
+[data-theme="dark"] {
+  /* Primary - Dark Mode Blue */
+  --color-primary-50: #f0f4f9;
+  --color-primary-100: #e1e8f0;
+  --color-primary-200: #c2d0e1;
+  --color-primary-500: #5a7f99;
+  --color-primary-600: #4a6a81;
+  --color-primary-700: #3a5569;
+  
+  /* Background & Surface - Dark */
+  --bg-primary: #1b1d1f;
+  --bg-secondary: #27292c;
+  --bg-tertiary: #353838;
+  --surface: #27292c;
+  --surface-secondary: #1b1d1f;
+  --surface-elevated: #353838;
+  
+  /* Text Colors - Dark Mode */
+  --text-primary: #ececf1;
+  --text-secondary: #9b9ea4;
+  --text-tertiary: #6d7075;
+  --text-quaternary: #56585f;
+  --text-inverse: #1b1d1f;
+  
+  /* Border Colors - Dark Mode */
+  --border-light: #353838;
+  --border-medium: #4a4d52;
+  --border-dark: #6d7075;
+  
+  /* Background Overlay - Dark */
+  --bg-overlay: rgba(0, 0, 0, 0.6);
+}
+
+/* ===== UTILITY CLASSES ===== */
+.smooth-transition {
+  transition: all var(--transition-base);
+}
+
+.no-transition {
+  transition: none;
+}

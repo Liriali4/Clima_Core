@@ -1,13 +1,7 @@
-/* You can add global styles to this file, and also import other style files */
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+/* ============================================
+   WEATHER FORECAST SYSTEM - GLOBAL STYLES
+   Premium, Modern, Corporate UI/UX
+   ============================================ */
 
-* {
-  box-sizing: border-box;
-}
+/* Import Premium Design System */
+@import './styles/premium-design-system.css';

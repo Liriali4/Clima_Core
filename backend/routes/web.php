@@ -1,0 +1,183 @@
+<?php
+// Web routes
+
+function handleRoutes($method, $uri, $pdo) {
+    switch ($uri) {
+        // ========================================
+        // PUBLIC ROUTES
+        // ========================================
+        case '/api/register':
+        case '/register':
+            if ($method === 'POST') {
+                $controller = new AuthController($pdo);
+                $controller->register();
+            }
+            break;
+        
+        case '/api/login':
+        case '/login':
+            if ($method === 'POST') {
+                $controller = new AuthController($pdo);
+                $controller->login();
+            }
+            break;
+        
+        // ========================================
+        // PROTECTED ROUTES - USER
+        // ========================================
+        case '/api/user':
+        case '/user':
+            requireAuth();
+            if ($method === 'GET') {
+                $controller = new AuthController($pdo);
+                $controller->profile();
+            }
+            break;
+        
+        // ========================================
+        // PROTECTED ROUTES - WEATHER
+        // ========================================
+        case '/api/weather/current':
+        case '/weather/current':
+            requireAuth();
+            if ($method === 'GET') {
+                $controller = new WeatherController();
+                $controller->current();
+            }
+            break;
+        
+        case '/api/weather/forecast':
+        case '/weather/forecast':
+            requireAuth();
+            if ($method === 'GET') {
+                $controller = new WeatherController();
+                $controller->forecast();
+            }
+            break;
+        
+        case '/api/weather/search':
+        case '/weather/search':
+            requireAuth();
+            if ($method === 'GET') {
+                $controller = new WeatherController();
+                $controller->search();
+            }
+            break;
+        
+        // ========================================
+        // PROTECTED ROUTES - FAVORITES
+        // ========================================
+        case '/api/favorites':
+        case '/favorites':
+            requireAuth();
+            $controller = new FavoriteController($pdo);
+            if ($method === 'GET') {
+                $controller->index();
+            } elseif ($method === 'POST') {
+                $controller->store();
+            }
+            break;
+        
+        // ========================================
+        // PROTECTED ROUTES - HISTORY
+        // ========================================
+        case '/api/history':
+        case '/history':
+            requireAuth();
+            $controller = new SearchHistoryController($pdo);
+            if ($method === 'GET') {
+                $controller->index();
+            } elseif ($method === 'POST') {
+                $controller->store();
+            } elseif ($method === 'DELETE') {
+                $controller->clear();
+            }
+            break;
+        
+        // ========================================
+        // PROTECTED ROUTES - EXPORT
+        // ========================================
+        case '/api/export/favorites/csv':
+        case '/export/favorites/csv':
+            requireAuth();
+            if ($method === 'GET') {
+                $controller = new ExportController($pdo);
+                $controller->exportFavoritesCSV();
+            }
+            break;
+        
+        case '/api/export/history/csv':
+        case '/export/history/csv':
+            requireAuth();
+            if ($method === 'GET') {
+                $controller = new ExportController($pdo);
+                $controller->exportHistoryCSV();
+            }
+            break;
+        
+        // ========================================
+        // HOME
+        // ========================================
+        case '/':
+            echo json_encode([
+                'message' => 'Weather Forecast API',
+                'status' => 'running',
+                'version' => '1.0.0',
+                'endpoints' => [
+                    'auth' => [
+                        'POST /register',
+                        'POST /login',
+                        'GET /user (protected)'
+                    ],
+                    'weather' => [
+                        'GET /weather/current?city=Luanda (protected)',
+                        'GET /weather/forecast?city=Luanda&days=5 (protected)',
+                        'GET /weather/search?q=Luan (protected)'
+                    ],
+                    'favorites' => [
+                        'GET /favorites (protected)',
+                        'POST /favorites (protected)',
+                        'DELETE /favorites/:id (protected)'
+                    ],
+                    'history' => [
+                        'GET /history (protected)',
+                        'POST /history (protected)',
+                        'DELETE /history (protected - clear all)',
+                        'DELETE /history/:id (protected)'
+                    ],
+                    'export' => [
+                        'GET /export/favorites/csv (protected)',
+                        'GET /export/history/csv (protected)'
+                    ]
+                ]
+            ]);
+            break;
+        
+        // ========================================
+        // DELETE ROUTES (with ID)
+        // ========================================
+        default:
+            // Handle DELETE /favorites/:id
+            if (preg_match('#^/(?:api/)?favorites/(\d+)$#', $uri, $matches)) {
+                requireAuth();
+                if ($method === 'DELETE') {
+                    $controller = new FavoriteController($pdo);
+                    $controller->destroy();
+                }
+            }
+            // Handle DELETE /history/:id
+            elseif (preg_match('#^/(?:api/)?history/(\d+)$#', $uri, $matches)) {
+                requireAuth();
+                if ($method === 'DELETE') {
+                    $controller = new SearchHistoryController($pdo);
+                    $controller->destroy();
+                }
+            }
+            else {
+                http_response_code(404);
+                echo json_encode(['error' => 'Route not found']);
+            }
+            break;
+    }
+}
+?>

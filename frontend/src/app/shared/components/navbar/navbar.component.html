@@ -1,16 +1,90 @@
-<nav class="navbar">
-  <div class="navbar-brand">
-    <h1>Weather Forecast System</h1>
-  </div>
-  <div class="navbar-links">
-    <a routerLink="/weather" routerLinkActive="active">Weather</a>
-    <ng-container *ngIf="!isAuthenticated()">
-      <a routerLink="/login" routerLinkActive="active">Login</a>
-      <a routerLink="/register" routerLinkActive="active">Register</a>
-    </ng-container>
-    <ng-container *ngIf="isAuthenticated()">
-      <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
-      <button (click)="logout()">Logout</button>
-    </ng-container>
+<!-- Professional Navbar -->
+<nav class="navbar" *ngIf="showNavbar">
+  <div class="container navbar-container">
+    
+    <!-- Brand Logo -->
+    <div class="navbar-brand">
+      <a routerLink="/" class="brand-link">
+        <span class="brand-text">Weather</span>
+      </a>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <div class="navbar-menu" [class.active]="isMenuOpen">
+      
+      <!-- Authenticated Menu -->
+      <div class="nav-links" *ngIf="isAuthenticated()">
+        <a routerLink="/dashboard" routerLinkActive="active" class="nav-link">
+          Dashboard
+        </a>
+        
+        <a routerLink="/weather" routerLinkActive="active" class="nav-link">
+          Weather
+        </a>
+        
+        <a routerLink="/favorites" routerLinkActive="active" class="nav-link">
+          Favorites
+        </a>
+        
+        <a routerLink="/history" routerLinkActive="active" class="nav-link">
+          History
+        </a>
+      </div>
+
+      <!-- Actions -->
+      <div class="navbar-actions">
+        
+        <!-- Language Selector -->
+        <div class="language-selector">
+          <button class="btn-icon" (click)="toggleLanguageMenu()">
+            <span class="lang-code">{{ currentLanguage | uppercase }}</span>
+          </button>
+          <div class="language-menu" *ngIf="showLanguageMenu">
+            <button *ngFor="let lang of availableLanguages" 
+                    (click)="setLanguage(lang.code)"
+                    [class.active]="lang.code === currentLanguage"
+                    class="language-option">
+              {{ lang.name }}
+            </button>
+          </div>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button class="btn-icon" (click)="toggleTheme()" [attr.aria-label]="isDarkMode ? 'Light' : 'Dark'">
+          <svg *ngIf="!isDarkMode" class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+          <svg *ngIf="isDarkMode" class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+        </button>
+
+        <!-- Authenticated Actions -->
+        <div *ngIf="isAuthenticated()" class="auth-actions">
+          <button class="btn-secondary" (click)="logout()">
+            Exit
+          </button>
+        </div>
+
+        <!-- Guest Actions -->
+        <div *ngIf="!isAuthenticated()" class="guest-actions">
+          <button class="btn-ghost" (click)="navigateToLogin()">
+            Sign In
+          </button>
+          <button class="btn-primary" (click)="navigateToRegister()">
+            Get Started
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" (click)="toggleMenu()" [class.active]="isMenuOpen" *ngIf="!isDesktop">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+
   </div>
 </nav>
+

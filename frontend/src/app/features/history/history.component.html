@@ -1,0 +1,44 @@
+<div class="history-container">
+  <div class="header">
+    <h1>📜 Search History</h1>
+    <div class="header-actions">
+      <button *ngIf="history.length > 0" (click)="exportCSV()" class="export-btn">
+        📊 Export CSV
+      </button>
+      <button *ngIf="history.length > 0" (click)="clearHistory()" class="clear-btn">
+        🗑️ Clear All
+      </button>
+    </div>
+  </div>
+  
+  <div *ngIf="isLoading" class="loading">
+    <div class="spinner"></div>
+    <p>Loading history...</p>
+  </div>
+  
+  <div *ngIf="errorMessage" class="error-message">
+    ⚠️ {{ errorMessage }}
+  </div>
+  
+  <div *ngIf="!isLoading && history.length === 0" class="empty-state">
+    <div class="empty-icon">📜</div>
+    <h2>No search history</h2>
+    <p>Your weather searches will appear here</p>
+    <a routerLink="/weather" class="btn-primary">Search Weather</a>
+  </div>
+  
+  <div *ngIf="!isLoading && history.length > 0" class="history-list">
+    <div *ngFor="let item of history" class="history-item">
+      <div class="item-content">
+        <div class="location">
+          <span class="icon">📍</span>
+          <h3>{{ item.query }}</h3>
+        </div>
+        <p class="timestamp">{{ item.searched_at | date:'medium' }}</p>
+      </div>
+      <button (click)="searchAgain(item.query)" class="search-again-btn" title="Search again">
+        🔍
+      </button>
+    </div>
+  </div>
+</div>
