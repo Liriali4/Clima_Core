@@ -5,7 +5,7 @@
     <!-- Brand Logo -->
     <div class="navbar-brand">
       <a routerLink="/" class="brand-link">
-        <span class="brand-text">Weather</span>
+        <span class="brand-text">{{ 'navbar.brand' | translate }}</span>
       </a>
     </div>
 
@@ -15,19 +15,19 @@
       <!-- Authenticated Menu -->
       <div class="nav-links" *ngIf="isAuthenticated()">
         <a routerLink="/dashboard" routerLinkActive="active" class="nav-link">
-          Dashboard
+          {{ 'navbar.dashboard' | translate }}
         </a>
         
         <a routerLink="/weather" routerLinkActive="active" class="nav-link">
-          Weather
+          {{ 'navbar.weather' | translate }}
         </a>
         
         <a routerLink="/favorites" routerLinkActive="active" class="nav-link">
-          Favorites
+          {{ 'navbar.favorites' | translate }}
         </a>
         
         <a routerLink="/history" routerLinkActive="active" class="nav-link">
-          History
+          {{ 'navbar.history' | translate }}
         </a>
       </div>
 
@@ -62,17 +62,17 @@
         <!-- Authenticated Actions -->
         <div *ngIf="isAuthenticated()" class="auth-actions">
           <button class="btn-secondary" (click)="logout()">
-            Exit
+            {{ 'navbar.exit' | translate }}
           </button>
         </div>
 
         <!-- Guest Actions -->
         <div *ngIf="!isAuthenticated()" class="guest-actions">
           <button class="btn-ghost" (click)="navigateToLogin()">
-            Sign In
+            {{ 'navbar.signIn' | translate }}
           </button>
           <button class="btn-primary" (click)="navigateToRegister()">
-            Get Started
+            {{ 'navbar.getStarted' | translate }}
           </button>
         </div>
       </div>

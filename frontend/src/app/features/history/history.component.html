@@ -1,44 +1,83 @@
-<div class="history-container">
-  <div class="header">
-    <h1>📜 Search History</h1>
-    <div class="header-actions">
-      <button *ngIf="history.length > 0" (click)="exportCSV()" class="export-btn">
-        📊 Export CSV
+<!-- Página de Histórico Profissional -->
+<div class="history-page">
+  
+  <!-- Cabeçalho -->
+  <div class="page-header">
+    <div class="header-content">
+      <h1 class="page-title">{{ 'history.title' | translate }}</h1>
+      <p class="page-subtitle">{{ 'history.subtitle' | translate }}</p>
+    </div>
+    <div class="header-actions" *ngIf="history.length > 0">
+      <button (click)="exportCSV()" class="btn-export">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+        </svg>
+        <span>{{ 'history.exportCSV' | translate }}</span>
       </button>
-      <button *ngIf="history.length > 0" (click)="clearHistory()" class="clear-btn">
-        🗑️ Clear All
+      <button (click)="clearHistory()" class="btn-clear">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+        </svg>
+        <span>{{ 'history.clearAll' | translate }}</span>
       </button>
     </div>
   </div>
-  
-  <div *ngIf="isLoading" class="loading">
+
+  <!-- Estado de Carregamento -->
+  <div class="loading-container" *ngIf="isLoading">
     <div class="spinner"></div>
-    <p>Loading history...</p>
+    <p class="loading-text">{{ 'history.loading' | translate }}</p>
+  </div>
+
+  <!-- Mensagem de Erro -->
+  <div class="error-banner" *ngIf="errorMessage">
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+    </svg>
+    <span>{{ errorMessage }}</span>
+    <button (click)="errorMessage = ''">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
   </div>
   
-  <div *ngIf="errorMessage" class="error-message">
-    ⚠️ {{ errorMessage }}
+  <!-- Estado Vazio -->
+  <div class="empty-state" *ngIf="!isLoading && history.length === 0">
+    <svg class="empty-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+    </svg>
+    <h2 class="empty-title">{{ 'history.noHistoryTitle' | translate }}</h2>
+    <p class="empty-description">
+      {{ 'history.emptyHelp' | translate }}
+    </p>
+    <a routerLink="/weather" class="btn-primary">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+      </svg>
+      {{ 'history.searchWeather' | translate }}
+    </a>
   </div>
   
-  <div *ngIf="!isLoading && history.length === 0" class="empty-state">
-    <div class="empty-icon">📜</div>
-    <h2>No search history</h2>
-    <p>Your weather searches will appear here</p>
-    <a routerLink="/weather" class="btn-primary">Search Weather</a>
-  </div>
-  
-  <div *ngIf="!isLoading && history.length > 0" class="history-list">
-    <div *ngFor="let item of history" class="history-item">
+  <!-- Lista de Histórico -->
+  <div class="history-list" *ngIf="!isLoading && history.length > 0">
+    <div class="history-item" *ngFor="let item of history">
       <div class="item-content">
-        <div class="location">
-          <span class="icon">📍</span>
-          <h3>{{ item.query }}</h3>
+        <svg class="item-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+        <div class="item-details">
+          <h3 class="item-location">{{ item.query }}</h3>
+          <p class="item-timestamp">{{ item.searched_at | date:'d MMM y, HH:mm' }}</p>
         </div>
-        <p class="timestamp">{{ item.searched_at | date:'medium' }}</p>
       </div>
-      <button (click)="searchAgain(item.query)" class="search-again-btn" title="Search again">
-        🔍
+      <button (click)="searchAgain(item.query)" class="search-again-btn" [attr.title]="'history.searchAgain' | translate">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
       </button>
     </div>
   </div>
+
 </div>

@@ -101,23 +101,4 @@ export class FavoritesComponent implements OnInit {
   exportCSV(): void {
     this.favoriteService.exportCSV();
   }
-
-  getWeatherIcon(condition: string): string {
-    const icons: any = {
-      'clear': '☀️',
-      'clouds': '☁️',
-      'rain': '🌧️',
-      'snow': '❄️',
-      'thunderstorm': '⛈️',
-      'drizzle': '🌦️',
-      'mist': '🌫️',
-      'fog': '🌫️'
-    };
-    return icons[condition?.toLowerCase()] || '🌤️';
-  }
-
-  getTemp(location: string): string {
-    const weather = this.weatherData[location];
-    return weather?.main?.temp ? Math.round(weather.main.temp) + '°C' : '--';
-  }
 }

@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router, NavigationEnd } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
 import { ThemeService } from '../../../core/services/theme.service';
+import { LanguageService, Language } from '../../../core/services/language.service';
 import { filter } from 'rxjs/operators';
 
 @Component({
@@ -14,11 +15,13 @@ export class LayoutComponent implements OnInit {
   isDarkMode = true;
   showLayout = false;
   currentRoute = '';
+  currentLanguage: Language = 'pt';
 
   constructor(
     private router: Router,
     private authService: AuthService,
-    private themeService: ThemeService
+    private themeService: ThemeService,
+    private languageService: LanguageService
   ) {}
 
   ngOnInit(): void {
@@ -37,6 +40,11 @@ export class LayoutComponent implements OnInit {
     this.themeService.theme$.subscribe(theme => {
       this.isDarkMode = theme === 'dark';
     });
+
+    // Subscribe to language
+    this.languageService.language$.subscribe(lang => {
+      this.currentLanguage = lang;
+    });
   }
 
   private shouldShowLayout(url: string): boolean {
@@ -50,6 +58,10 @@ export class LayoutComponent implements OnInit {
 
   toggleTheme(): void {
     this.themeService.toggleTheme();
+  }
+
+  toggleLanguage(): void {
+    this.languageService.toggleLanguage();
   }
 
   logout(): void {

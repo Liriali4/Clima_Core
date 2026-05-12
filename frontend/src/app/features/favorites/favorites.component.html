@@ -1,21 +1,21 @@
-<!-- Premium Favorites Page -->
+<!-- Página de Favoritos Profissional -->
 <div class="favorites-page">
   
-  <!-- Header -->
+  <!-- Cabeçalho -->
   <div class="page-header">
-    <div>
-      <h1 class="page-title">Favorite Locations</h1>
-      <p class="page-subtitle">Quick access to your saved weather locations</p>
+    <div class="header-content">
+      <h1 class="page-title">{{ 'favorites.title' | translate }}</h1>
+      <p class="page-subtitle">{{ 'favorites.subtitle' | translate }}</p>
     </div>
-    <button class="btn-secondary" (click)="exportCSV()" *ngIf="favorites.length > 0">
+    <button class="btn-export" (click)="exportCSV()" *ngIf="favorites.length > 0">
       <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
       </svg>
-      <span>Export CSV</span>
+      <span>{{ 'favorites.exportCSV' | translate }}</span>
     </button>
   </div>
 
-  <!-- Add New Favorite -->
+  <!-- Adicionar Novo Favorito -->
   <div class="add-favorite-card">
     <div class="add-favorite-content">
       <svg class="add-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -24,48 +24,60 @@
       <input 
         type="text" 
         class="add-input" 
-        placeholder="Add new location (e.g., London, Paris, Tokyo)"
+        placeholder="{{ 'favorites.addPlaceholder' | translate }}"
         [(ngModel)]="newLocation"
         (keyup.enter)="addFavorite()"
         [disabled]="isAdding"
       />
       <button 
-        class="btn-primary" 
+        class="btn-add" 
         (click)="addFavorite()"
         [disabled]="!newLocation.trim() || isAdding"
       >
-        <span *ngIf="!isAdding">Add</span>
-        <span *ngIf="isAdding">Adding...</span>
+        <svg *ngIf="!isAdding" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+        </svg>
+        <span *ngIf="!isAdding">{{ 'favorites.add' | translate }}</span>
+        <span *ngIf="isAdding">{{ 'favorites.adding' | translate }}</span>
       </button>
     </div>
   </div>
 
-  <!-- Error Message -->
+  <!-- Mensagem de Erro -->
   <div class="error-banner" *ngIf="errorMessage">
     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
     </svg>
     <span>{{ errorMessage }}</span>
-    <button (click)="errorMessage = ''">×</button>
+    <button (click)="errorMessage = ''">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
   </div>
 
-  <!-- Loading State -->
-  <div class="loading-grid" *ngIf="isLoading">
-    <div class="skeleton-card" *ngFor="let i of [1,2,3,4,5,6]"></div>
+  <!-- Estado de Carregamento -->
+  <div class="loading-container" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p class="loading-text">{{ 'favorites.loading' | translate }}</p>
   </div>
 
-  <!-- Favorites Grid -->
+  <!-- Grid de Favoritos -->
   <div class="favorites-grid" *ngIf="!isLoading && favorites.length > 0">
     <div class="favorite-card" *ngFor="let fav of favorites" (click)="viewWeather(fav.location)">
-      <button class="remove-btn" (click)="removeFavorite(fav.id); $event.stopPropagation()">
+      <button class="remove-btn" (click)="removeFavorite(fav.id); $event.stopPropagation()" [attr.title]="'favorites.remove' | translate">
         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
         </svg>
       </button>
 
       <div class="card-content">
-        <div class="weather-icon-large">
-          {{ getWeatherIcon(weatherData[fav.location]?.weather[0]?.main) }}
+        <div class="weather-icon-container" *ngIf="weatherData[fav.location]">
+          <img 
+            [src]="'https://openweathermap.org/img/wn/' + weatherData[fav.location]?.weather[0]?.icon + '@2x.png'"
+            [alt]="weatherData[fav.location]?.weather[0]?.description"
+            class="weather-icon-img"
+          />
         </div>
         
         <h3 class="location-name">{{ fav.location }}</h3>
@@ -76,28 +88,32 @@
         </div>
 
         <p class="weather-desc" *ngIf="weatherData[fav.location]">
-          {{ weatherData[fav.location]?.weather[0]?.description }}
+          {{ weatherData[fav.location]?.weather[0]?.description | titlecase }}
         </p>
 
         <div class="weather-details" *ngIf="weatherData[fav.location]">
           <div class="detail">
-            <span class="detail-icon">💧</span>
+            <svg class="detail-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+            </svg>
             <span class="detail-text">{{ weatherData[fav.location]?.main?.humidity }}%</span>
           </div>
           <div class="detail">
-            <span class="detail-icon">💨</span>
-            <span class="detail-text">{{ weatherData[fav.location]?.wind?.speed }} m/s</span>
+            <svg class="detail-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+            </svg>
+            <span class="detail-text">{{ weatherData[fav.location]?.wind?.speed | number:'1.1-1' }} m/s</span>
           </div>
         </div>
 
         <div class="loading-weather" *ngIf="!weatherData[fav.location]">
-          <div class="spinner"></div>
-          <span>Loading weather...</span>
+          <div class="spinner-small"></div>
+          <span>{{ 'favorites.loadingWeather' | translate }}</span>
         </div>
       </div>
 
       <div class="card-footer">
-        <span class="added-date">Added {{ fav.created_at | date:'MMM d, y' }}</span>
+        <span class="added-date">{{ 'favorites.addedDatePrefix' | translate }} {{ fav.created_at | date:'d MMM, y' }}</span>
         <svg class="arrow-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
         </svg>
@@ -105,21 +121,23 @@
     </div>
   </div>
 
-  <!-- Empty State -->
+  <!-- Estado Vazio -->
   <div class="empty-state" *ngIf="!isLoading && favorites.length === 0">
-    <div class="empty-icon">⭐</div>
-    <h2 class="empty-title">No Favorite Locations Yet</h2>
+    <svg class="empty-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+    </svg>
+    <h2 class="empty-title">{{ 'favorites.noFavorites' | translate }}</h2>
     <p class="empty-description">
-      Add your favorite cities to quickly check their weather anytime.
-      Start by typing a location name above.
+      {{ 'favorites.noFavoritesDesc' | translate }}
     </p>
     <div class="empty-suggestions">
-      <p class="suggestions-label">Popular cities:</p>
+      <p class="suggestions-label">{{ 'favorites.suggestions' | translate }}</p>
       <div class="suggestion-chips">
-        <button class="chip" (click)="newLocation = 'London'; addFavorite()">London</button>
+        <button class="chip" (click)="newLocation = 'Lisboa'; addFavorite()">Lisboa</button>
+        <button class="chip" (click)="newLocation = 'Porto'; addFavorite()">Porto</button>
+        <button class="chip" (click)="newLocation = 'Londres'; addFavorite()">Londres</button>
         <button class="chip" (click)="newLocation = 'Paris'; addFavorite()">Paris</button>
-        <button class="chip" (click)="newLocation = 'Tokyo'; addFavorite()">Tokyo</button>
-        <button class="chip" (click)="newLocation = 'New York'; addFavorite()">New York</button>
+        <button class="chip" (click)="newLocation = 'Nova Iorque'; addFavorite()">Nova Iorque</button>
       </div>
     </div>
   </div>

@@ -14,6 +14,7 @@ import { FavoritesComponent } from './features/favorites/favorites.component';
 import { HistoryComponent } from './features/history/history.component';
 import { LandingComponent } from './features/landing/landing.component';
 import { AuthInterceptor } from './core/interceptors/auth.interceptor';
+import { SharedModule } from './shared/shared.module';
 
 @NgModule({
   declarations: [
@@ -32,7 +33,8 @@ import { AuthInterceptor } from './core/interceptors/auth.interceptor';
     ReactiveFormsModule,
     FormsModule,
     HttpClientModule,
-    AuthModule
+    AuthModule,
+    SharedModule
   ],
   providers: [
     {

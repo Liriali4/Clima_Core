@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../../../core/services/auth.service';
 import { ThemeService } from '../../../core/services/theme.service';
-import { TranslationService } from '../../../core/services/translation.service';
+import { LanguageService, Language } from '../../../core/services/language.service';
 import { Router, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
 
@@ -17,13 +17,13 @@ export class NavbarComponent implements OnInit {
   showNavbar = true;
   isLandingPage = false;
   isDesktop = true;
-  currentLanguage = 'pt';
-  availableLanguages: { code: string; name: string }[] = [];
+  currentLanguage: Language = 'pt';
+  availableLanguages: { code: Language; name: string }[] = [];
 
   constructor(
     private authService: AuthService,
     private themeService: ThemeService,
-    private translationService: TranslationService,
+    private languageService: LanguageService,
     private router: Router
   ) { }
 
@@ -34,11 +34,11 @@ export class NavbarComponent implements OnInit {
     });
 
     // Subscribe to language changes
-    this.translationService.currentLanguage$.subscribe(lang => {
+    this.languageService.language$.subscribe(lang => {
       this.currentLanguage = lang;
     });
 
-    this.availableLanguages = this.translationService.getAvailableLanguages();
+    this.availableLanguages = this.languageService.getAvailableLanguages();
 
     // Check if we're on landing page
     this.router.events.pipe(
@@ -77,8 +77,8 @@ export class NavbarComponent implements OnInit {
     this.showLanguageMenu = !this.showLanguageMenu;
   }
 
-  setLanguage(code: string): void {
-    this.translationService.setLanguage(code);
+  setLanguage(code: Language): void {
+    this.languageService.setLanguage(code);
     this.showLanguageMenu = false;
   }
 

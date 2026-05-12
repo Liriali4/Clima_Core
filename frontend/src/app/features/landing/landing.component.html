@@ -6,17 +6,17 @@
     <div class="container container-md">
       <div class="hero-content">
         <div class="hero-text">
-          <h1 class="hero-title">Weather intelligence for better decisions</h1>
+          <h1 class="hero-title">{{ 'landing.heroTitle' | translate }}</h1>
           <p class="hero-subtitle">
-            Get real-time, accurate weather data for any location worldwide. Make smarter daily decisions with our professional weather forecasting platform.
+            {{ 'landing.heroSubtitle' | translate }}
           </p>
           
           <div class="hero-cta">
             <button class="btn btn-primary" (click)="navigateToRegister()">
-              Get Started Free
+              {{ 'landing.getStarted' | translate }}
             </button>
             <button class="btn btn-secondary" (click)="navigateToLogin()">
-              Sign In
+              {{ 'landing.signIn' | translate }}
             </button>
           </div>
         </div>
@@ -28,8 +28,8 @@
   <section class="features-section section">
     <div class="container container-md">
       <div class="section-header">
-        <h2 class="section-title">Powerful Features</h2>
-        <p class="section-subtitle">Everything you need for comprehensive weather tracking</p>
+        <h2 class="section-title">{{ 'landing.featuresTitle' | translate }}</h2>
+        <p class="section-subtitle">{{ 'landing.featuresSubtitle' | translate }}</p>
       </div>
       
       <div class="features-grid">
@@ -39,8 +39,8 @@
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
             </svg>
           </div>
-          <h3 class="feature-title">Real-Time Data</h3>
-          <p class="feature-desc">Get instant, up-to-date weather information from trusted data sources</p>
+          <h3 class="feature-title">{{ 'landing.featureRealTime' | translate }}</h3>
+          <p class="feature-desc">{{ 'landing.featureRealTimeDesc' | translate }}</p>
         </div>
 
         <div class="feature-card">
@@ -49,8 +49,8 @@
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m7.5-1.5a9 9 0 11-18 0 9 9 0 0118 0z"/>
             </svg>
           </div>
-          <h3 class="feature-title">Accurate Forecasts</h3>
-          <p class="feature-desc">7-day forecasts powered by advanced meteorological algorithms</p>
+          <h3 class="feature-title">{{ 'landing.featureForecasts' | translate }}</h3>
+          <p class="feature-desc">{{ 'landing.featureForecastsDesc' | translate }}</p>
         </div>
 
         <div class="feature-card">
@@ -59,8 +59,8 @@
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
             </svg>
           </div>
-          <h3 class="feature-title">Save Favorites</h3>
-          <p class="feature-desc">Quickly access weather for your most important locations</p>
+          <h3 class="feature-title">{{ 'landing.featureFavorites' | translate }}</h3>
+          <p class="feature-desc">{{ 'landing.featureFavoritesDesc' | translate }}</p>
         </div>
 
         <div class="feature-card">
@@ -69,8 +69,8 @@
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
             </svg>
           </div>
-          <h3 class="feature-title">Search History</h3>
-          <p class="feature-desc">Keep track of your previous searches and weather queries</p>
+          <h3 class="feature-title">{{ 'landing.featureHistory' | translate }}</h3>
+          <p class="feature-desc">{{ 'landing.featureHistoryDesc' | translate }}</p>
         </div>
 
         <div class="feature-card">
@@ -79,8 +79,8 @@
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9-4.03-9-9-9zm0 16.5c-4.14 0-7.5-3.36-7.5-7.5S7.86 4.5 12 4.5s7.5 3.36 7.5 7.5-3.36 7.5-7.5 7.5z"/>
             </svg>
           </div>
-          <h3 class="feature-title">Global Coverage</h3>
-          <p class="feature-desc">Access weather data for over 200,000 cities worldwide</p>
+          <h3 class="feature-title">{{ 'landing.featureCoverage' | translate }}</h3>
+          <p class="feature-desc">{{ 'landing.featureCoverageDesc' | translate }}</p>
         </div>
 
         <div class="feature-card">
@@ -89,8 +89,8 @@
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5a4 4 0 100-8 4 4 0 000 8z"/>
             </svg>
           </div>
-          <h3 class="feature-title">Clean Interface</h3>
-          <p class="feature-desc">Professional, minimal design for distraction-free weather tracking</p>
+          <h3 class="feature-title">{{ 'landing.featureInterface' | translate }}</h3>
+          <p class="feature-desc">{{ 'landing.featureInterfaceDesc' | translate }}</p>
         </div>
       </div>
     </div>
@@ -99,11 +99,11 @@
   <!-- CTA SECTION -->
   <section class="cta-section section">
     <div class="container container-sm text-center">
-      <h2 class="cta-title">Ready to get started?</h2>
-      <p class="cta-subtitle">Join thousands of users who rely on our platform for weather intelligence</p>
+      <h2 class="cta-title">{{ 'landing.ctaTitle' | translate }}</h2>
+      <p class="cta-subtitle">{{ 'landing.ctaSubtitle' | translate }}</p>
       <div class="cta-buttons">
         <button class="btn btn-primary btn-lg" (click)="navigateToRegister()">
-          Create Free Account
+          {{ 'landing.createFreeAccount' | translate }}
         </button>
       </div>
     </div>
@@ -114,17 +114,17 @@
     <div class="container">
       <div class="footer-content">
         <div class="footer-brand">
-          <h3 class="footer-title">Weather</h3>
-          <p class="footer-desc">Professional weather forecasting platform</p>
+          <h3 class="footer-title">{{ 'landing.footerTitle' | translate }}</h3>
+          <p class="footer-desc">{{ 'landing.footerDesc' | translate }}</p>
         </div>
         <div class="footer-links">
-          <a href="#" class="footer-link">About</a>
-          <a href="#" class="footer-link">Privacy</a>
-          <a href="#" class="footer-link">Terms</a>
-          <a href="#" class="footer-link">Contact</a>
+          <a href="#" class="footer-link">{{ 'landing.footerAbout' | translate }}</a>
+          <a href="#" class="footer-link">{{ 'landing.footerPrivacy' | translate }}</a>
+          <a href="#" class="footer-link">{{ 'landing.footerTerms' | translate }}</a>
+          <a href="#" class="footer-link">{{ 'landing.footerContact' | translate }}</a>
         </div>
         <div class="footer-bottom">
-          <p class="copyright">&copy; 2024 Weather Forecast. All rights reserved.</p>
+          <p class="copyright">{{ 'landing.footerCopyright' | translate }}</p>
         </div>
       </div>
     </div>

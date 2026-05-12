@@ -268,10 +268,6 @@
   }
 }
 
-  color: var(--text-primary);
-  white-space: nowrap;
-}
-
 /* Navigation Menu */
 .navbar-menu {
   display: flex;

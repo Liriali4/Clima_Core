@@ -6,8 +6,8 @@
       
       <!-- Header -->
       <div class="auth-header">
-        <h1 class="auth-title">Welcome back</h1>
-        <p class="auth-subtitle">Sign in to your weather dashboard</p>
+        <h1 class="auth-title">{{ 'auth.welcomeBack' | translate }}</h1>
+        <p class="auth-subtitle">{{ 'auth.loginSubtitle' | translate }}</p>
       </div>
 
       <!-- Login Form -->
@@ -15,35 +15,35 @@
         
         <!-- Email Field -->
         <div class="form-group">
-          <label for="email" class="form-label">Email</label>
+          <label for="email" class="form-label">{{ 'auth.email' | translate }}</label>
           <input
             type="email"
             id="email"
             formControlName="email"
             class="form-input"
-            placeholder="your@email.com"
+            placeholder="{{ 'auth.emailPlaceholder' | translate }}"
             [class.error]="email?.invalid && email?.touched"
           />
           <div *ngIf="email?.invalid && email?.touched" class="form-error">
-            <small *ngIf="email?.errors?.['required']">Email is required</small>
-            <small *ngIf="email?.errors?.['email']">Please enter a valid email</small>
+            <small *ngIf="email?.errors?.['required']">{{ 'auth.emailRequired' | translate }}</small>
+            <small *ngIf="email?.errors?.['email']">{{ 'auth.emailInvalid' | translate }}</small>
           </div>
         </div>
 
         <!-- Password Field -->
         <div class="form-group">
-          <label for="password" class="form-label">Password</label>
+          <label for="password" class="form-label">{{ 'auth.password' | translate }}</label>
           <input
             type="password"
             id="password"
             formControlName="password"
             class="form-input"
-            placeholder="••••••••"
+            placeholder="{{ 'auth.passwordPlaceholder' | translate }}"
             [class.error]="password?.invalid && password?.touched"
           />
           <div *ngIf="password?.invalid && password?.touched" class="form-error">
-            <small *ngIf="password?.errors?.['required']">Password is required</small>
-            <small *ngIf="password?.errors?.['minlength']">Password must be at least 6 characters</small>
+            <small *ngIf="password?.errors?.['required']">{{ 'auth.passwordRequired' | translate }}</small>
+            <small *ngIf="password?.errors?.['minlength']">{{ 'auth.passwordMinLength' | translate }}</small>
           </div>
         </div>
 
@@ -54,16 +54,16 @@
 
         <!-- Submit Button -->
         <button type="submit" class="btn btn-primary btn-full" [disabled]="loginForm.invalid || isLoading">
-          <span *ngIf="!isLoading">Sign In</span>
+          <span *ngIf="!isLoading">{{ 'auth.signIn' | translate }}</span>
           <span *ngIf="isLoading" class="loading">
-            <span class="spinner"></span> Signing in...
+            <span class="spinner"></span> {{ 'auth.loggingIn' | translate }}
           </span>
         </button>
 
         <!-- Register Link -->
         <p class="auth-footer">
-          Don't have an account?
-          <a routerLink="/auth/register" class="auth-link">Sign up</a>
+          {{ 'auth.noAccount' | translate }}
+          <a routerLink="/auth/register" class="auth-link">{{ 'auth.signUp' | translate }}</a>
         </p>
       </form>
 
@@ -74,7 +74,7 @@
       <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
       </svg>
-      <span>Back to home</span>
+      <span>{{ 'auth.backToHome' | translate }}</span>
     </a>
 
   </div>

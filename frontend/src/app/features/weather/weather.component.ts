@@ -14,7 +14,7 @@ export class WeatherComponent implements OnInit {
   isLoading = false;
   errorMessage = '';
   searchCity = '';
-  defaultCity = 'Luanda';
+  defaultCity = 'Lisboa';
 
   constructor(
     private weatherService: WeatherService,
@@ -61,7 +61,7 @@ export class WeatherComponent implements OnInit {
       },
       error: (error) => {
         this.isLoading = false;
-        this.errorMessage = error.error?.error || 'Failed to load weather data. Please try again.';
+        this.errorMessage = error.error?.error || 'Falha ao carregar dados meteorológicos. Por favor, tente novamente.';
         console.error('Weather error:', error);
       }
     });
@@ -72,12 +72,12 @@ export class WeatherComponent implements OnInit {
       this.favoriteService.addFavorite(this.weatherData.city).subscribe({
         next: (response) => {
           if (response.success) {
-            alert('✅ Added to favorites!');
+            alert('Adicionado aos favoritos com sucesso!');
           }
         },
         error: (error) => {
-          const errorMsg = error.error?.error || 'Failed to add favorite';
-          alert('❌ ' + errorMsg);
+          const errorMsg = error.error?.error || 'Falha ao adicionar favorito';
+          alert(errorMsg);
         }
       });
     }
@@ -93,13 +93,6 @@ export class WeatherComponent implements OnInit {
 
   formatTime(timestamp: number): string {
     const date = new Date(timestamp * 1000);
-    return date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
-  }
-
-  getTemperatureColor(temp: number): string {
-    if (temp >= 30) return '#ff4444';
-    if (temp >= 20) return '#ff9800';
-    if (temp >= 10) return '#4caf50';
-    return '#2196f3';
+    return date.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
   }
 }

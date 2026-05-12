@@ -13,8 +13,8 @@
           </svg>
           <span class="logo-text">Weather Forecast</span>
         </div>
-        <h1 class="auth-title">Criar Conta</h1>
-        <p class="auth-subtitle">Registe-se para aceder ao painel meteorológico</p>
+        <h1 class="auth-title">{{ 'auth.createAccount' | translate }}</h1>
+        <p class="auth-subtitle">{{ 'auth.registerSubtitle' | translate }}</p>
       </div>
 
       <!-- Register Form -->
@@ -22,71 +22,71 @@
         
         <!-- Username Field -->
         <div class="form-group">
-          <label for="username" class="form-label">Nome de Utilizador</label>
+          <label for="username" class="form-label">{{ 'auth.username' | translate }}</label>
           <input
             type="text"
             id="username"
             formControlName="username"
             class="form-input"
-            placeholder="Escolha um nome de utilizador"
+            placeholder="{{ 'auth.username' | translate }}"
             [class.error]="username?.invalid && username?.touched"
           />
           <div *ngIf="username?.invalid && username?.touched" class="form-error">
-            <span *ngIf="username?.errors?.['required']">Nome de utilizador é obrigatório</span>
-            <span *ngIf="username?.errors?.['minlength']">Mínimo de 3 caracteres</span>
+            <span *ngIf="username?.errors?.['required']">{{ 'auth.username' | translate }} {{ 'common.required' | translate }}</span>
+            <span *ngIf="username?.errors?.['minlength']">{{ 'auth.username' | translate }} deve ter no mínimo 3 caracteres</span>
           </div>
         </div>
 
         <!-- Email Field -->
         <div class="form-group">
-          <label for="email" class="form-label">Email</label>
+          <label for="email" class="form-label">{{ 'auth.email' | translate }}</label>
           <input
             type="email"
             id="email"
             formControlName="email"
             class="form-input"
-            placeholder="Digite o seu email"
+            placeholder="{{ 'auth.emailPlaceholder' | translate }}"
             [class.error]="email?.invalid && email?.touched"
           />
           <div *ngIf="email?.invalid && email?.touched" class="form-error">
-            <span *ngIf="email?.errors?.['required']">Email é obrigatório</span>
-            <span *ngIf="email?.errors?.['email']">Digite um email válido</span>
+            <span *ngIf="email?.errors?.['required']">{{ 'auth.emailRequired' | translate }}</span>
+            <span *ngIf="email?.errors?.['email']">{{ 'auth.emailInvalid' | translate }}</span>
           </div>
         </div>
 
         <!-- Password Field -->
         <div class="form-group">
-          <label for="password" class="form-label">Palavra-passe</label>
+          <label for="password" class="form-label">{{ 'auth.password' | translate }}</label>
           <input
             type="password"
             id="password"
             formControlName="password"
             class="form-input"
-            placeholder="Crie uma palavra-passe"
+            placeholder="{{ 'auth.passwordPlaceholder' | translate }}"
             [class.error]="password?.invalid && password?.touched"
           />
           <div *ngIf="password?.invalid && password?.touched" class="form-error">
-            <span *ngIf="password?.errors?.['required']">Palavra-passe é obrigatória</span>
-            <span *ngIf="password?.errors?.['minlength']">Mínimo de 6 caracteres</span>
+            <span *ngIf="password?.errors?.['required']">{{ 'auth.passwordRequired' | translate }}</span>
+            <span *ngIf="password?.errors?.['minlength']">{{ 'auth.passwordMinLength' | translate }}</span>
           </div>
         </div>
 
         <!-- Confirm Password Field -->
         <div class="form-group">
-          <label for="confirmPassword" class="form-label">Confirmar Palavra-passe</label>
+          <label for="confirmPassword" class="form-label">{{ 'auth.confirmPassword' | translate }}</label>
           <input
             type="password"
             id="confirmPassword"
             formControlName="confirmPassword"
             class="form-input"
-            placeholder="Confirme a palavra-passe"
+            placeholder="{{ 'auth.confirmPasswordPlaceholder' | translate }}"
             [class.error]="confirmPassword?.invalid && confirmPassword?.touched"
           />
           <div *ngIf="confirmPassword?.invalid && confirmPassword?.touched" class="form-error">
-            <span *ngIf="confirmPassword?.errors?.['required']">Confirmação é obrigatória</span>
+            <span *ngIf="confirmPassword?.errors?.['required']">{{ 'auth.confirmPasswordRequired' | translate }}</span>
           </div>
           <div *ngIf="registerForm.errors?.['passwordsMismatch'] && confirmPassword?.touched" class="form-error">
-            <span>As palavras-passe não coincidem</span>
+            <span>{{ 'auth.passwordsMismatch' | translate }}</span>
           </div>
         </div>
 
@@ -97,14 +97,14 @@
 
         <!-- Submit Button -->
         <button type="submit" class="btn-primary btn-full" [disabled]="registerForm.invalid || isLoading">
-          <span *ngIf="!isLoading">Criar Conta</span>
-          <span *ngIf="isLoading">A criar conta...</span>
+          <span *ngIf="!isLoading">{{ 'auth.createAccount' | translate }}</span>
+          <span *ngIf="isLoading">{{ 'auth.registering' | translate }}</span>
         </button>
 
         <!-- Login Link -->
         <p class="auth-footer">
-          Já tem uma conta? 
-          <a routerLink="/auth/login" class="auth-link">Entrar</a>
+          {{ 'auth.hasAccount' | translate }}
+          <a routerLink="/auth/login" class="auth-link">{{ 'auth.signIn' | translate }}</a>
         </p>
       </form>
 
@@ -115,7 +115,7 @@
       <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
       </svg>
-      <span>Voltar ao Início</span>
+      <span>{{ 'auth.backToHome' | translate }}</span>
     </a>
 
   </div>

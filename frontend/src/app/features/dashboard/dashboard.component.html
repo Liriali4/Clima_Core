@@ -4,20 +4,20 @@
   <!-- Page Header -->
   <div class="page-header">
     <div>
-      <h1 class="page-title">Dashboard</h1>
+      <h1 class="page-title">{{ 'dashboard.title' | translate }}</h1>
       <p class="page-subtitle" *ngIf="currentWeather">
         {{ currentWeather.name }}, {{ currentWeather.sys?.country }}
       </p>
     </div>
     <button class="btn btn-primary" (click)="goToWeather()">
-      Search Locations
+      {{ 'dashboard.searchWeather' | translate }}
     </button>
   </div>
 
   <!-- Loading State -->
   <div *ngIf="isLoading" class="loading-state">
     <div class="spinner"></div>
-    <p>Loading weather data...</p>
+    <p>{{ 'dashboard.loadingData' | translate }}</p>
   </div>
 
   <!-- Current Weather Card -->
@@ -40,23 +40,23 @@
     <!-- Weather Details Grid -->
     <div class="weather-details-grid">
       <div class="detail-item">
-        <span class="detail-label">Feels Like</span>
+        <span class="detail-label">{{ 'dashboard.feelsLike' | translate }}</span>
         <span class="detail-value">{{ currentWeather.main?.feels_like | number:'1.0-0' }}°C</span>
       </div>
       <div class="detail-item">
-        <span class="detail-label">Humidity</span>
+        <span class="detail-label">{{ 'dashboard.humidity' | translate }}</span>
         <span class="detail-value">{{ currentWeather.main?.humidity }}%</span>
       </div>
       <div class="detail-item">
-        <span class="detail-label">Wind Speed</span>
+        <span class="detail-label">{{ 'dashboard.wind' | translate }}</span>
         <span class="detail-value">{{ currentWeather.wind?.speed | number:'1.1-1' }} m/s</span>
       </div>
       <div class="detail-item">
-        <span class="detail-label">Pressure</span>
+        <span class="detail-label">{{ 'dashboard.pressure' | translate }}</span>
         <span class="detail-value">{{ currentWeather.main?.pressure }} hPa</span>
       </div>
       <div class="detail-item">
-        <span class="detail-label">Visibility</span>
+        <span class="detail-label">{{ 'dashboard.visibility' | translate }}</span>
         <span class="detail-value">{{ (currentWeather.visibility / 1000) | number:'1.0-0' }} km</span>
       </div>
       <div class="detail-item">
@@ -69,23 +69,23 @@
   <!-- Stats Grid -->
   <div class="stats-grid" *ngIf="!isLoading">
     <div class="stat-card" (click)="goToFavorites()">
-      <h3 class="stat-title">Favorites</h3>
+      <h3 class="stat-title">{{ 'dashboard.favorites' | translate }}</h3>
       <div class="stat-value">{{ favorites.length }}</div>
-      <p class="stat-link">View all</p>
+      <p class="stat-link">{{ 'dashboard.viewAll' | translate }}</p>
     </div>
 
     <div class="stat-card" (click)="goToHistory()">
-      <h3 class="stat-title">Recent Searches</h3>
+      <h3 class="stat-title">{{ 'dashboard.recentSearches' | translate }}</h3>
       <div class="stat-value">{{ recentSearches.length }}</div>
-      <p class="stat-link">View history</p>
+      <p class="stat-link">{{ 'dashboard.viewHistory' | translate }}</p>
     </div>
   </div>
 
   <!-- Recent Favorites Section -->
   <div class="section-card" *ngIf="!isLoading && favorites.length > 0">
     <div class="section-header">
-      <h3 class="section-title">Favorite Locations</h3>
-      <a class="section-link" (click)="goToFavorites()">View All</a>
+      <h3 class="section-title">{{ 'dashboard.favorites' | translate }}</h3>
+      <a class="section-link" (click)="goToFavorites()">{{ 'dashboard.viewAll' | translate }}</a>
     </div>
     <div class="favorites-list">
       <div *ngFor="let fav of favorites.slice(0, 5)" 
@@ -106,9 +106,9 @@
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
       </svg>
     </div>
-    <h3 class="empty-title">No Weather Data</h3>
-    <p class="empty-text">Unable to load weather for your location</p>
-    <button class="btn btn-primary" (click)="goToWeather()">Search Weather</button>
+    <h3 class="empty-title">{{ 'dashboard.noWeatherData' | translate }}</h3>
+    <p class="empty-text">{{ 'dashboard.unableToLoad' | translate }}</p>
+    <button class="btn btn-primary" (click)="goToWeather()">{{ 'dashboard.searchWeather' | translate }}</button>
   </div>
 
 </div>

@@ -1,14 +1,14 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { TranslationService } from '../services/translation.service';
+import { LanguageService } from '../../core/services/language.service';
 
 @Pipe({
   name: 'translate',
   pure: false
 })
 export class TranslatePipe implements PipeTransform {
-  constructor(private translationService: TranslationService) {}
+  constructor(private languageService: LanguageService) {}
 
-  transform(key: string, params?: any): string {
-    return this.translationService.get(key, params);
+  transform(key: string): string {
+    return this.languageService.translate(key);
   }
 }
