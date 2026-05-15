@@ -59,5 +59,16 @@ class AuthController {
             Response::error($e->getMessage(), 401);
         }
     }
+
+    public function users() {
+        $role = AuthMiddleware::getUserRole();
+        if ($role !== 'admin') {
+            Response::error('Access denied', 403);
+            return;
+        }
+
+        $users = $this->authService->listUsers();
+        Response::success(['users' => $users]);
+    }
 }
 ?>

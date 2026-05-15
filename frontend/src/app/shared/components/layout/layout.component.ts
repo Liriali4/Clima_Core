@@ -16,6 +16,7 @@ export class LayoutComponent implements OnInit {
   showLayout = false;
   currentRoute = '';
   currentLanguage: Language = 'pt';
+  isAdmin = false;
 
   constructor(
     private router: Router,
@@ -35,6 +36,7 @@ export class LayoutComponent implements OnInit {
 
     // Initial check
     this.showLayout = this.shouldShowLayout(this.router.url);
+    this.isAdmin = this.authService.getUser()?.role === 'admin';
 
     // Subscribe to theme
     this.themeService.theme$.subscribe(theme => {

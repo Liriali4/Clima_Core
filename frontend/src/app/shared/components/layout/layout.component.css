@@ -128,8 +128,8 @@
 /* ===== TOPBAR ===== */
 .topbar {
   height: 64px;
-  background: var(--surface-primary);
-  border-bottom: 1px solid var(--border-primary);
+  background: transparent;
+  border-bottom: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -137,7 +137,6 @@
   position: sticky;
   top: 0;
   z-index: var(--z-sticky);
-  backdrop-filter: blur(12px);
 }
 
 .topbar-left,
@@ -228,4 +227,25 @@
 /* ===== NO LAYOUT ===== */
 .no-layout {
   padding-top: 64px;
+}
+
+/* Admin nav item */
+.nav-separator {
+  height: 1px;
+  background: var(--border-primary);
+  margin: var(--space-2) var(--space-4);
+}
+
+.nav-item-admin {
+  color: var(--primary-500);
+}
+
+.nav-item-admin:hover {
+  background: rgba(37, 99, 235, 0.08);
+  color: var(--primary-500);
+}
+
+.nav-item-admin.active {
+  background: var(--primary-600);
+  color: white;
 }

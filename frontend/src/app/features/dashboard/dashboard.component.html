@@ -1,115 +1,201 @@
-<!-- Professional Dashboard -->
+<!-- Dashboard -->
 <div class="dashboard">
-  
-  <!-- Page Header -->
+
+  <!-- Cabeçalho -->
   <div class="page-header">
     <div>
       <h1 class="page-title">{{ 'dashboard.title' | translate }}</h1>
-      <p class="page-subtitle" *ngIf="currentWeather">
-        {{ currentWeather.name }}, {{ currentWeather.sys?.country }}
-      </p>
+      <p class="page-subtitle">{{ 'dashboard.subtitle' | translate }}</p>
     </div>
-    <button class="btn btn-primary" (click)="goToWeather()">
+    <button class="btn-primary" (click)="goToWeather()">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+      </svg>
       {{ 'dashboard.searchWeather' | translate }}
     </button>
   </div>
 
-  <!-- Loading State -->
-  <div *ngIf="isLoading" class="loading-state">
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="loading-container">
     <div class="spinner"></div>
-    <p>{{ 'dashboard.loadingData' | translate }}</p>
+    <p class="loading-text">A carregar dados meteorológicos...</p>
   </div>
 
-  <!-- Current Weather Card -->
-  <div *ngIf="!isLoading && currentWeather" class="weather-main-card">
-    <div class="weather-top">
-      <div class="weather-info">
-        <div class="location">
-          <h2 class="location-name">{{ currentWeather.name }}</h2>
-          <p class="location-region">{{ currentWeather.sys?.country }}</p>
+  <!-- Conteúdo -->
+  <div *ngIf="!isLoading" class="dashboard-grid">
+
+    <!-- Coluna principal -->
+    <div class="col-main">
+
+      <!-- Card de Clima -->
+      <div *ngIf="currentWeather" class="weather-card">
+        <div class="weather-card-header">
+          <div class="location-row">
+            <svg class="location-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            <div>
+              <h2 class="location-name">{{ currentWeather.city }}</h2>
+              <p class="location-country">{{ currentWeather.country }}</p>
+            </div>
+          </div>
+          <div class="weather-icon-box" *ngIf="currentWeather.icon">
+            <img [src]="getWeatherIconUrl(currentWeather.icon)"
+                 [alt]="currentWeather.description"
+                 class="weather-icon-img" />
+          </div>
+        </div>
+
+        <div class="temp-row">
+          <span class="temp-value">{{ currentWeather.temperature | number:'1.0-0' }}</span>
+          <span class="temp-unit">°C</span>
+        </div>
+        <p class="weather-desc">{{ currentWeather.description | titlecase }}</p>
+
+        <div class="metrics-grid">
+          <div class="metric">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+            </svg>
+            <span class="metric-label">Sensação</span>
+            <span class="metric-value">{{ currentWeather.feels_like | number:'1.0-0' }}°C</span>
+          </div>
+          <div class="metric">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+            </svg>
+            <span class="metric-label">Humidade</span>
+            <span class="metric-value">{{ currentWeather.humidity }}%</span>
+          </div>
+          <div class="metric">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+            </svg>
+            <span class="metric-label">Vento</span>
+            <span class="metric-value">{{ currentWeather.wind_speed | number:'1.1-1' }} m/s</span>
+          </div>
+          <div class="metric">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+            </svg>
+            <span class="metric-label">Visibilidade</span>
+            <span class="metric-value">
+              {{ currentWeather.visibility ? ((currentWeather.visibility / 1000) | number:'1.0-0') + ' km' : '—' }}
+            </span>
+          </div>
         </div>
       </div>
-      <div class="weather-display">
-        <div class="temperature">
-          {{ currentWeather.main?.temp | number:'1.0-0' }}°C
-        </div>
-        <p class="condition">{{ currentWeather.weather[0]?.description | titlecase }}</p>
-      </div>
-    </div>
 
-    <!-- Weather Details Grid -->
-    <div class="weather-details-grid">
-      <div class="detail-item">
-        <span class="detail-label">{{ 'dashboard.feelsLike' | translate }}</span>
-        <span class="detail-value">{{ currentWeather.main?.feels_like | number:'1.0-0' }}°C</span>
-      </div>
-      <div class="detail-item">
-        <span class="detail-label">{{ 'dashboard.humidity' | translate }}</span>
-        <span class="detail-value">{{ currentWeather.main?.humidity }}%</span>
-      </div>
-      <div class="detail-item">
-        <span class="detail-label">{{ 'dashboard.wind' | translate }}</span>
-        <span class="detail-value">{{ currentWeather.wind?.speed | number:'1.1-1' }} m/s</span>
-      </div>
-      <div class="detail-item">
-        <span class="detail-label">{{ 'dashboard.pressure' | translate }}</span>
-        <span class="detail-value">{{ currentWeather.main?.pressure }} hPa</span>
-      </div>
-      <div class="detail-item">
-        <span class="detail-label">{{ 'dashboard.visibility' | translate }}</span>
-        <span class="detail-value">{{ (currentWeather.visibility / 1000) | number:'1.0-0' }} km</span>
-      </div>
-      <div class="detail-item">
-        <span class="detail-label">UV Index</span>
-        <span class="detail-value">—</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Stats Grid -->
-  <div class="stats-grid" *ngIf="!isLoading">
-    <div class="stat-card" (click)="goToFavorites()">
-      <h3 class="stat-title">{{ 'dashboard.favorites' | translate }}</h3>
-      <div class="stat-value">{{ favorites.length }}</div>
-      <p class="stat-link">{{ 'dashboard.viewAll' | translate }}</p>
-    </div>
-
-    <div class="stat-card" (click)="goToHistory()">
-      <h3 class="stat-title">{{ 'dashboard.recentSearches' | translate }}</h3>
-      <div class="stat-value">{{ recentSearches.length }}</div>
-      <p class="stat-link">{{ 'dashboard.viewHistory' | translate }}</p>
-    </div>
-  </div>
-
-  <!-- Recent Favorites Section -->
-  <div class="section-card" *ngIf="!isLoading && favorites.length > 0">
-    <div class="section-header">
-      <h3 class="section-title">{{ 'dashboard.favorites' | translate }}</h3>
-      <a class="section-link" (click)="goToFavorites()">{{ 'dashboard.viewAll' | translate }}</a>
-    </div>
-    <div class="favorites-list">
-      <div *ngFor="let fav of favorites.slice(0, 5)" 
-           class="favorite-item" 
-           (click)="searchWeather(fav.location)">
-        <span class="favorite-name">{{ fav.location }}</span>
-        <svg class="arrow-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+      <!-- Sem clima -->
+      <div *ngIf="!currentWeather" class="empty-weather-card">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
         </svg>
+        <p>Não foi possível carregar o clima</p>
+        <button class="btn-secondary" (click)="loadDashboard()">Tentar novamente</button>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-card" (click)="goToFavorites()">
+          <div class="stat-icon-wrap">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+            </svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number">{{ favorites.length }}</span>
+            <span class="stat-label">{{ 'dashboard.favorites' | translate }}</span>
+          </div>
+          <svg class="stat-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </div>
+
+        <div class="stat-card" (click)="goToHistory()">
+          <div class="stat-icon-wrap">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number">{{ recentSearches.length }}</span>
+            <span class="stat-label">{{ 'dashboard.recentSearches' | translate }}</span>
+          </div>
+          <svg class="stat-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </div>
       </div>
     </div>
-  </div>
 
-  <!-- Empty State -->
-  <div *ngIf="!isLoading && !currentWeather" class="empty-state">
-    <div class="empty-icon">
-      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
-      </svg>
+    <!-- Coluna lateral -->
+    <div class="col-side">
+
+      <!-- Favoritos -->
+      <div class="side-card">
+        <div class="side-card-header">
+          <h3 class="side-card-title">{{ 'dashboard.favorites' | translate }}</h3>
+          <button class="link-btn" (click)="goToFavorites()">{{ 'dashboard.viewAll' | translate }}</button>
+        </div>
+        <div *ngIf="favorites.length > 0" class="list-items">
+          <div *ngFor="let fav of favorites.slice(0, 5)"
+               class="list-item" (click)="searchWeather(fav.location)">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            <span>{{ fav.location }}</span>
+            <svg class="item-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </div>
+        </div>
+        <div *ngIf="favorites.length === 0" class="side-empty">
+          <p>Sem favoritos ainda</p>
+          <button class="link-btn" (click)="goToWeather()">Pesquisar cidade</button>
+        </div>
+      </div>
+
+      <!-- Histórico -->
+      <div class="side-card">
+        <div class="side-card-header">
+          <h3 class="side-card-title">{{ 'dashboard.recentSearches' | translate }}</h3>
+          <button class="link-btn" (click)="goToHistory()">{{ 'dashboard.viewAll' | translate }}</button>
+        </div>
+        <div *ngIf="recentSearches.length > 0" class="list-items">
+          <div *ngFor="let item of recentSearches.slice(0, 5)"
+               class="list-item" (click)="searchWeather(item.query)">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span>{{ item.query }}</span>
+            <svg class="item-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </div>
+        </div>
+        <div *ngIf="recentSearches.length === 0" class="side-empty">
+          <p>Sem pesquisas recentes</p>
+        </div>
+      </div>
+
     </div>
-    <h3 class="empty-title">{{ 'dashboard.noWeatherData' | translate }}</h3>
-    <p class="empty-text">{{ 'dashboard.unableToLoad' | translate }}</p>
-    <button class="btn btn-primary" (click)="goToWeather()">{{ 'dashboard.searchWeather' | translate }}</button>
   </div>
 
 </div>
-

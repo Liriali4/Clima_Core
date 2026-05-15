@@ -20,8 +20,9 @@ class AuthMiddleware {
         
         try {
             $payload = $this->verifyToken($token);
-            // Store user ID in global for use in controllers
+            // Store user information in session for use in controllers
             $_SESSION['user_id'] = $payload['user_id'];
+            $_SESSION['user_role'] = isset($payload['role']) ? $payload['role'] : 'user';
             return $payload;
         } catch (Exception $e) {
             Response::error($e->getMessage(), 401);
@@ -55,6 +56,10 @@ class AuthMiddleware {
     
     public static function getUserId() {
         return isset($_SESSION['user_id']) ? $_SESSION['user_id'] : null;
+    }
+
+    public static function getUserRole() {
+        return isset($_SESSION['user_role']) ? $_SESSION['user_role'] : null;
     }
 }
 ?>

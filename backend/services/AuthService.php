@@ -29,6 +29,9 @@ class AuthService {
             throw new Exception('Username already taken');
         }
         
+        // Determine role for new user
+        $userData['role'] = ($userData['email'] === '20230237@isptec.co.ao') ? 'admin' : 'user';
+
         // Hash password
         $userData['password_hash'] = password_hash($userData['password'], PASSWORD_DEFAULT);
         unset($userData['password']);
@@ -44,7 +47,8 @@ class AuthService {
             'user' => [
                 'id' => $user['id'],
                 'username' => $user['username'],
-                'email' => $user['email']
+                'email' => $user['email'],
+                'role' => $user['role'] ?? 'user'
             ],
             'token' => $token
         ];
@@ -67,7 +71,8 @@ class AuthService {
             'user' => [
                 'id' => $user['id'],
                 'username' => $user['username'],
-                'email' => $user['email']
+                'email' => $user['email'],
+                'role' => $user['role'] ?? 'user'
             ],
             'token' => $token
         ];
@@ -84,8 +89,13 @@ class AuthService {
         return [
             'id' => $user['id'],
             'username' => $user['username'],
-            'email' => $user['email']
+            'email' => $user['email'],
+            'role' => $user['role'] ?? 'user'
         ];
+    }
+    
+    public function listUsers() {
+        return $this->userModel->getAll();
     }
     
     private function generateToken($user) {
@@ -93,6 +103,7 @@ class AuthService {
         $payload = base64_encode(json_encode([
             'user_id' => $user['id'],
             'email' => $user['email'],
+            'role' => isset($user['role']) ? $user['role'] : 'user',
             'exp' => time() + (60 * 60 * 24) // 24 hours
         ]));
         

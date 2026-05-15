@@ -276,6 +276,23 @@
   height: 18px;
 }
 
+.favorite-button.is-favorite {
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #EF4444;
+}
+
+.favorite-button.is-favorite:hover {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.5);
+}
+
+.favorite-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
 /* ===== TEMPERATURA ===== */
 .temperature-display {
   display: flex;

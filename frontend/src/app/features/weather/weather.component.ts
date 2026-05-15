@@ -15,6 +15,9 @@ export class WeatherComponent implements OnInit {
   errorMessage = '';
   searchCity = '';
   defaultCity = 'Lisboa';
+  isFavorite = false;
+  favoriteId: number | null = null;
+  favoriteLoading = false;
 
   constructor(
     private weatherService: WeatherService,
@@ -45,6 +48,8 @@ export class WeatherComponent implements OnInit {
     this.isLoading = true;
     this.errorMessage = '';
     this.weatherData = null;
+    this.isFavorite = false;
+    this.favoriteId = null;
 
     this.weatherService.getCurrentWeather(city).subscribe({
       next: (response) => {
@@ -52,7 +57,8 @@ export class WeatherComponent implements OnInit {
         if (response.success && response.data) {
           this.weatherData = response.data;
           this.searchCity = '';
-          
+          this.checkIfFavorite(response.data.city);
+
           // Auto-save to history
           this.historyService.addToHistory(city).subscribe({
             error: (error) => console.error('Failed to save to history:', error)
@@ -67,18 +73,44 @@ export class WeatherComponent implements OnInit {
     });
   }
 
-  addToFavorites(): void {
-    if (this.weatherData) {
+  checkIfFavorite(city: string): void {
+    this.favoriteService.getFavorites().subscribe({
+      next: (response) => {
+        if (response.success && Array.isArray(response.data)) {
+          const found = (response.data as any[]).find(
+            (f: any) => f.location.toLowerCase() === city.toLowerCase()
+          );
+          this.isFavorite = !!found;
+          this.favoriteId = found ? found.id : null;
+        }
+      },
+      error: () => {}
+    });
+  }
+
+  toggleFavorite(): void {
+    if (this.favoriteLoading || !this.weatherData) return;
+    this.favoriteLoading = true;
+
+    if (this.isFavorite && this.favoriteId !== null) {
+      this.favoriteService.removeFavorite(this.favoriteId).subscribe({
+        next: () => {
+          this.isFavorite = false;
+          this.favoriteId = null;
+          this.favoriteLoading = false;
+        },
+        error: () => { this.favoriteLoading = false; }
+      });
+    } else {
       this.favoriteService.addFavorite(this.weatherData.city).subscribe({
         next: (response) => {
-          if (response.success) {
-            alert('Adicionado aos favoritos com sucesso!');
+          if (response.success && response.data && !Array.isArray(response.data)) {
+            this.isFavorite = true;
+            this.favoriteId = (response.data as any).id;
           }
+          this.favoriteLoading = false;
         },
-        error: (error) => {
-          const errorMsg = error.error?.error || 'Falha ao adicionar favorito';
-          alert(errorMsg);
-        }
+        error: () => { this.favoriteLoading = false; }
       });
     }
   }

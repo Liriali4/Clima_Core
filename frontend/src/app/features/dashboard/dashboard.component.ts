@@ -98,13 +98,9 @@ export class DashboardComponent implements OnInit {
   loadRecentSearches(): void {
     this.historyService.getHistory().subscribe({
       next: (response: any) => {
-        if (response.success) {
-          this.recentSearches = response.data || [];
-        }
+        this.recentSearches = response.success ? (response.data || []) : [];
       },
-      error: () => {
-        this.recentSearches = [];
-      }
+      error: () => { this.recentSearches = []; }
     });
   }
 
@@ -112,6 +108,10 @@ export class DashboardComponent implements OnInit {
     if (location) {
       this.router.navigate(['/weather'], { queryParams: { city: location } });
     }
+  }
+
+  getWeatherIconUrl(icon: string): string {
+    return this.weatherService.getWeatherIconUrl(icon);
   }
 
   goToWeather(): void {

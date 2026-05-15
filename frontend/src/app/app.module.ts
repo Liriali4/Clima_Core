@@ -15,6 +15,7 @@ import { HistoryComponent } from './features/history/history.component';
 import { LandingComponent } from './features/landing/landing.component';
 import { AuthInterceptor } from './core/interceptors/auth.interceptor';
 import { SharedModule } from './shared/shared.module';
+import { AdminComponent } from './features/admin/admin.component';
 
 @NgModule({
   declarations: [
@@ -25,7 +26,8 @@ import { SharedModule } from './shared/shared.module';
     WeatherComponent,
     FavoritesComponent,
     HistoryComponent,
-    LandingComponent
+    LandingComponent,
+    AdminComponent
   ],
   imports: [
     BrowserModule,

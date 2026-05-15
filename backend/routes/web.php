@@ -114,6 +114,18 @@ function handleRoutes($method, $uri, $pdo) {
                 $controller->exportHistoryCSV();
             }
             break;
+
+        // ========================================
+        // ADMIN ROUTES
+        // ========================================
+        case '/api/admin/users':
+        case '/admin/users':
+            requireAuth();
+            if ($method === 'GET') {
+                $controller = new AuthController($pdo);
+                $controller->users();
+            }
+            break;
         
         // ========================================
         // HOME
@@ -144,6 +156,9 @@ function handleRoutes($method, $uri, $pdo) {
                         'POST /history (protected)',
                         'DELETE /history (protected - clear all)',
                         'DELETE /history/:id (protected)'
+                    ],
+                    'admin' => [
+                        'GET /admin/users (protected, admin only)'
                     ],
                     'export' => [
                         'GET /export/favorites/csv (protected)',

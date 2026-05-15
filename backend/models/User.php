@@ -28,13 +28,15 @@ class User {
 
     public function create($data) {
         $stmt = $this->pdo->prepare(
-            "INSERT INTO users (username, email, password_hash) VALUES (?, ?, ?)"
+            "INSERT INTO users (username, email, password_hash, role) VALUES (?, ?, ?, ?)"
         );
         
+        $role = isset($data['role']) ? $data['role'] : 'user';
         $stmt->execute([
             $data['username'],
             $data['email'],
-            $data['password_hash']
+            $data['password_hash'],
+            $role
         ]);
         
         return $this->pdo->lastInsertId();
@@ -62,6 +64,11 @@ class User {
     public function delete($id) {
         $stmt = $this->pdo->prepare("DELETE FROM users WHERE id = ?");
         return $stmt->execute([$id]);
+    }
+
+    public function getAll() {
+        $stmt = $this->pdo->query("SELECT id, username, email, role, created_at FROM users ORDER BY created_at DESC");
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 }
 ?>
