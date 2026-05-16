@@ -114,7 +114,24 @@ export class LanguageService {
       confirmPasswordRequired: 'Confirmação é obrigatória',
       passwordsMismatch: 'As palavras-passe não coincidem',
       invalidCredentials: 'Email ou palavra-passe inválidos. Tente novamente.',
-      registrationFailed: 'Falha no registo. Por favor tente novamente.'
+      registrationFailed: 'Falha no registo. Por favor tente novamente.',
+      changePassword: {
+        title: 'Alterar Palavra-passe',
+        subtitle: 'Atualize a senha da sua conta com segurança.',
+        currentPassword: 'Palavra-passe Atual',
+        currentPasswordPlaceholder: 'Digite a palavra-passe atual',
+        newPassword: 'Nova Palavra-passe',
+        newPasswordPlaceholder: 'Digite a nova palavra-passe',
+        confirmNewPassword: 'Confirmar Nova Palavra-passe',
+        confirmNewPasswordPlaceholder: 'Repita a nova palavra-passe',
+        submit: 'Salvar Palavra-passe',
+        success: 'Palavra-passe atualizada com sucesso'
+      },
+      errors: {
+        passwordRequired: 'Palavra-passe é obrigatória',
+        passwordMinLength: 'Palavra-passe deve ter no mínimo 6 caracteres',
+        passwordMismatch: 'Palavras-passe não coincidem'
+      }
     },
     dashboard: {
       title: 'Painel de Controlo',
@@ -295,7 +312,24 @@ export class LanguageService {
       passwordMinLength: 'Password must be at least 6 characters',
       confirmPasswordRequired: 'Confirmation is required',
       invalidCredentials: 'Invalid email or password. Please try again.',
-      registrationFailed: 'Registration failed. Please try again.'
+      registrationFailed: 'Registration failed. Please try again.',
+      changePassword: {
+        title: 'Change Password',
+        subtitle: 'Update your account password securely.',
+        currentPassword: 'Current Password',
+        currentPasswordPlaceholder: 'Enter current password',
+        newPassword: 'New Password',
+        newPasswordPlaceholder: 'Enter new password',
+        confirmNewPassword: 'Confirm New Password',
+        confirmNewPasswordPlaceholder: 'Repeat the new password',
+        submit: 'Save Password',
+        success: 'Password updated successfully'
+      },
+      errors: {
+        passwordRequired: 'Password is required',
+        passwordMinLength: 'Password must be at least 6 characters',
+        passwordMismatch: 'Passwords do not match'
+      }
     },
     dashboard: {
       title: 'Dashboard',
