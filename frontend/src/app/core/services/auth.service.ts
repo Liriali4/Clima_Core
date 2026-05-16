@@ -41,6 +41,10 @@ export class AuthService {
     );
   }
 
+  changePassword(data: { currentPassword: string; newPassword: string }): Observable<any> {
+    return this.apiService.post<any>('/auth/change-password', data);
+  }
+
   register(userData: RegisterRequest): Observable<AuthResponse> {
     return this.apiService.post<AuthResponse>('/register', userData).pipe(
       tap(response => {

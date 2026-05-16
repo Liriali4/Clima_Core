@@ -65,6 +65,18 @@
       "haveAccount": "Already have an account?",
       "login": "Sign In"
     },
+    "changePassword": {
+      "title": "Change Password",
+      "subtitle": "Update your account password securely.",
+      "currentPassword": "Current Password",
+      "currentPasswordPlaceholder": "Enter current password",
+      "newPassword": "New Password",
+      "newPasswordPlaceholder": "Enter new password",
+      "confirmNewPassword": "Confirm New Password",
+      "confirmNewPasswordPlaceholder": "Repeat the new password",
+      "submit": "Save Password",
+      "success": "Password updated successfully"
+    },
     "errors": {
       "emailRequired": "Email is required",
       "emailInvalid": "Email is invalid",

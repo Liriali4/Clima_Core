@@ -77,6 +77,26 @@ class AuthService {
             'token' => $token
         ];
     }
+
+    public function changePassword($userId, $currentPassword, $newPassword) {
+        if (strlen($newPassword) < 6) {
+            throw new Exception('Password must be at least 6 characters');
+        }
+
+        $user = $this->userModel->findById($userId);
+        if (!$user) {
+            throw new Exception('User not found');
+        }
+
+        if (!password_verify($currentPassword, $user['password_hash'])) {
+            throw new Exception('Current password is incorrect');
+        }
+
+        $passwordHash = password_hash($newPassword, PASSWORD_DEFAULT);
+        $this->userModel->update($userId, ['password_hash' => $passwordHash]);
+
+        return ['message' => 'Password updated successfully'];
+    }
     
     public function getUserFromToken($token) {
         $payload = $this->verifyToken($token);

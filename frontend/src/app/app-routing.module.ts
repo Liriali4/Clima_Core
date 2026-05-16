@@ -9,6 +9,7 @@ import { FavoritesComponent } from './features/favorites/favorites.component';
 import { HistoryComponent } from './features/history/history.component';
 import { AuthGuard } from './core/auth/auth.guard';
 import { AdminComponent } from './features/admin/admin.component';
+import { ChangePasswordComponent } from './features/auth/change-password/change-password.component';
 
 const routes: Routes = [
   { path: '', component: LandingComponent },
@@ -20,6 +21,7 @@ const routes: Routes = [
   { path: 'weather', component: WeatherComponent, canActivate: [AuthGuard] },
   { path: 'favorites', component: FavoritesComponent, canActivate: [AuthGuard] },
   { path: 'history', component: HistoryComponent, canActivate: [AuthGuard] },
+  { path: 'settings/password', component: ChangePasswordComponent, canActivate: [AuthGuard] },
   { path: 'admin/users', component: AdminComponent, canActivate: [AuthGuard] },
   { path: '**', redirectTo: '/' }
 ];

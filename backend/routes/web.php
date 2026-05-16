@@ -21,6 +21,15 @@ function handleRoutes($method, $uri, $pdo) {
                 $controller->login();
             }
             break;
+
+        case '/api/auth/change-password':
+        case '/change-password':
+            requireAuth();
+            if ($method === 'POST') {
+                $controller = new AuthController($pdo);
+                $controller->changePassword();
+            }
+            break;
         
         // ========================================
         // PROTECTED ROUTES - USER
@@ -139,6 +148,7 @@ function handleRoutes($method, $uri, $pdo) {
                     'auth' => [
                         'POST /register',
                         'POST /login',
+                        'POST /auth/change-password (protected)',
                         'GET /user (protected)'
                     ],
                     'weather' => [

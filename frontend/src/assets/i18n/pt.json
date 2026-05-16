@@ -65,6 +65,18 @@
       "haveAccount": "Já tem uma conta?",
       "login": "Entre"
     },
+    "changePassword": {
+      "title": "Alterar Palavra-passe",
+      "subtitle": "Atualize a senha da sua conta com segurança.",
+      "currentPassword": "Palavra-passe Atual",
+      "currentPasswordPlaceholder": "Digite a palavra-passe atual",
+      "newPassword": "Nova Palavra-passe",
+      "newPasswordPlaceholder": "Digite a nova palavra-passe",
+      "confirmNewPassword": "Confirmar Nova Palavra-passe",
+      "confirmNewPasswordPlaceholder": "Repita a nova palavra-passe",
+      "submit": "Salvar Palavra-passe",
+      "success": "Palavra-passe atualizada com sucesso"
+    },
     "errors": {
       "emailRequired": "Email é obrigatório",
       "emailInvalid": "Email inválido",

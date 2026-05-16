@@ -60,6 +60,28 @@ class AuthController {
         }
     }
 
+    public function changePassword() {
+        try {
+            $data = json_decode(file_get_contents('php://input'), true);
+
+            if (!$data || !isset($data['currentPassword']) || !isset($data['newPassword'])) {
+                Response::error('Missing current password or new password', 400);
+                return;
+            }
+
+            $userId = AuthMiddleware::getUserId();
+            if (!$userId) {
+                Response::error('Unauthorized', 401);
+                return;
+            }
+
+            $result = $this->authService->changePassword($userId, $data['currentPassword'], $data['newPassword']);
+            Response::success($result, 'Password updated successfully');
+        } catch (Exception $e) {
+            Response::error($e->getMessage(), 400);
+        }
+    }
+
     public function users() {
         $role = AuthMiddleware::getUserRole();
         if ($role !== 'admin') {

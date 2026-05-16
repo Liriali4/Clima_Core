@@ -32,6 +32,7 @@ export class LayoutComponent implements OnInit {
     ).subscribe((event: any) => {
       this.currentRoute = event.url;
       this.showLayout = this.shouldShowLayout(event.url);
+      this.isAdmin = this.authService.getUser()?.role === 'admin';
     });
 
     // Initial check
