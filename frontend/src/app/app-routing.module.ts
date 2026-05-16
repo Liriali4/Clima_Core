@@ -10,6 +10,8 @@ import { HistoryComponent } from './features/history/history.component';
 import { AuthGuard } from './core/auth/auth.guard';
 import { AdminComponent } from './features/admin/admin.component';
 import { ChangePasswordComponent } from './features/auth/change-password/change-password.component';
+import { ProfileComponent } from './features/profile/profile.component';
+import { ReportsComponent } from './features/reports/reports.component';
 
 const routes: Routes = [
   { path: '', component: LandingComponent },
@@ -21,8 +23,10 @@ const routes: Routes = [
   { path: 'weather', component: WeatherComponent, canActivate: [AuthGuard] },
   { path: 'favorites', component: FavoritesComponent, canActivate: [AuthGuard] },
   { path: 'history', component: HistoryComponent, canActivate: [AuthGuard] },
-  { path: 'settings/password', component: ChangePasswordComponent, canActivate: [AuthGuard] },
-  { path: 'admin/users', component: AdminComponent, canActivate: [AuthGuard] },
+  { path: 'reports', component: ReportsComponent, canActivate: [AuthGuard] },
+  { path: 'profile', component: ProfileComponent, canActivate: [AuthGuard] },
+  { path: 'settings/password', redirectTo: '/profile', pathMatch: 'full' },
+  { path: 'admin/users', component: AdminComponent, canActivate: [AuthGuard], data: { roles: ['admin'] } },
   { path: '**', redirectTo: '/' }
 ];
 

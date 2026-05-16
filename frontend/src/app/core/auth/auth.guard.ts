@@ -17,11 +17,19 @@ export class AuthGuard implements CanActivate {
     state: RouterStateSnapshot
   ): boolean {
     if (this.authService.isAuthenticated()) {
+      const roles = route.data?.['roles'] as string[] | undefined;
+      const user = this.authService.getUser();
+
+      if (roles?.length && !roles.includes(user?.role)) {
+        this.router.navigate(['/dashboard']);
+        return false;
+      }
+
       return true;
     }
 
     // Store the attempted URL for redirecting after login
-    this.router.navigate(['/login'], {
+    this.router.navigate(['/auth/login'], {
       queryParams: { returnUrl: state.url }
     });
     

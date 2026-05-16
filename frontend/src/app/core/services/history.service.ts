@@ -37,18 +37,4 @@ export class HistoryService {
   clearHistory(): Observable<HistoryResponse> {
     return this.apiService.delete<HistoryResponse>('/history');
   }
-
-  exportCSV(): void {
-    this.apiService.download('/export/history/csv')
-      .subscribe(blob => {
-        const url = window.URL.createObjectURL(blob);
-        const anchor = document.createElement('a');
-        anchor.href = url;
-        anchor.download = `search_history_${new Date().toISOString().slice(0,10)}.csv`;
-        document.body.appendChild(anchor);
-        anchor.click();
-        document.body.removeChild(anchor);
-        window.URL.revokeObjectURL(url);
-      });
-  }
 }

@@ -15,13 +15,15 @@ class WeatherController {
     public function current() {
         try {
             $city = isset($_GET['city']) ? trim($_GET['city']) : null;
+            $lat = isset($_GET['lat']) ? trim($_GET['lat']) : null;
+            $lon = isset($_GET['lon']) ? trim($_GET['lon']) : null;
             
-            if (!$city) {
-                Response::error('City parameter is required', 400);
-                return;
+            if ($lat !== null && $lon !== null && is_numeric($lat) && is_numeric($lon)) {
+                $weather = $this->weatherService->getCurrentWeatherByCoordinates((float) $lat, (float) $lon);
+            } else {
+                $weather = $this->weatherService->getCurrentWeather($city ?: 'Luanda');
             }
-            
-            $weather = $this->weatherService->getCurrentWeather($city);
+
             Response::success($weather, 'Weather data retrieved successfully');
             
         } catch (Exception $e) {
@@ -36,16 +38,13 @@ class WeatherController {
      */
     public function forecast() {
         try {
-            $city = isset($_GET['city']) ? trim($_GET['city']) : null;
+            $city = isset($_GET['city']) ? trim($_GET['city']) : 'Luanda';
             $days = isset($_GET['days']) ? intval($_GET['days']) : 5;
             
-            if (!$city) {
-                Response::error('City parameter is required', 400);
-                return;
-            }
+            $city = $city ?: 'Luanda';
             
-            if ($days < 1 || $days > 5) {
-                Response::error('Days must be between 1 and 5', 400);
+            if ($days < 1 || $days > 7) {
+                Response::error('Days must be between 1 and 7', 400);
                 return;
             }
             

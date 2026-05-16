@@ -19,6 +19,9 @@ import { SharedModule } from '../../shared/shared.module';
     ReactiveFormsModule,
     RouterModule,
     SharedModule
+  ],
+  exports: [
+    ChangePasswordComponent
   ]
 })
 export class AuthModule { }

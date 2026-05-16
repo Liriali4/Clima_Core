@@ -44,12 +44,7 @@ class AuthService {
         $token = $this->generateToken($user);
         
         return [
-            'user' => [
-                'id' => $user['id'],
-                'username' => $user['username'],
-                'email' => $user['email'],
-                'role' => $user['role'] ?? 'user'
-            ],
+            'user' => $this->sanitizeUser($user),
             'token' => $token
         ];
     }
@@ -64,16 +59,14 @@ class AuthService {
         if (!password_verify($credentials['password'], $user['password_hash'])) {
             throw new Exception('Invalid credentials');
         }
+
+        $this->userModel->recordLogin($user['id']);
+        $user = $this->userModel->findById($user['id']);
         
         $token = $this->generateToken($user);
         
         return [
-            'user' => [
-                'id' => $user['id'],
-                'username' => $user['username'],
-                'email' => $user['email'],
-                'role' => $user['role'] ?? 'user'
-            ],
+            'user' => $this->sanitizeUser($user),
             'token' => $token
         ];
     }
@@ -106,16 +99,30 @@ class AuthService {
             throw new Exception('User not found');
         }
         
-        return [
-            'id' => $user['id'],
-            'username' => $user['username'],
-            'email' => $user['email'],
-            'role' => $user['role'] ?? 'user'
-        ];
+        return $this->sanitizeUser($user);
+    }
+
+    public function getUserById($id) {
+        return $this->userModel->findById($id);
     }
     
     public function listUsers() {
         return $this->userModel->getAll();
+    }
+
+    public function sanitizeUser($user) {
+        return [
+            'id' => (int) $user['id'],
+            'username' => $user['username'],
+            'email' => $user['email'],
+            'role' => isset($user['role']) ? $user['role'] : 'user',
+            'status' => isset($user['status']) ? $user['status'] : 'active',
+            'avatar_url' => isset($user['avatar_url']) ? $user['avatar_url'] : null,
+            'preferred_language' => isset($user['preferred_language']) ? $user['preferred_language'] : 'pt',
+            'preferred_theme' => isset($user['preferred_theme']) ? $user['preferred_theme'] : 'light',
+            'last_login' => isset($user['last_login']) ? $user['last_login'] : null,
+            'created_at' => isset($user['created_at']) ? $user['created_at'] : null
+        ];
     }
     
     private function generateToken($user) {

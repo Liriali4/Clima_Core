@@ -16,7 +16,7 @@ class Favorite {
 
     public function create($userId, $location) {
         // Check if already exists
-        $stmt = $this->pdo->prepare("SELECT id FROM favorites WHERE user_id = ? AND location = ?");
+        $stmt = $this->pdo->prepare("SELECT id FROM favorites WHERE user_id = ? AND LOWER(location) = LOWER(?)");
         $stmt->execute([$userId, $location]);
         
         if ($stmt->fetch()) {
@@ -42,7 +42,8 @@ class Favorite {
             "DELETE FROM favorites WHERE id = ? AND user_id = ?"
         );
         
-        return $stmt->execute([$id, $userId]);
+        $stmt->execute([$id, $userId]);
+        return $stmt->rowCount() > 0;
     }
     
     public function exists($userId, $location) {

@@ -1,5 +1,5 @@
 <!-- Dashboard -->
-<div class="dashboard">
+<div class="dashboard" [ngClass]="themeClass">
 
   <!-- Cabeçalho -->
   <div class="page-header">
@@ -29,71 +29,68 @@
     <div class="col-main">
 
       <!-- Card de Clima -->
-      <div *ngIf="currentWeather" class="weather-card">
-        <div class="weather-card-header">
-          <div class="location-row">
-            <svg class="location-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-            </svg>
-            <div>
-              <h2 class="location-name">{{ currentWeather.city }}</h2>
-              <p class="location-country">{{ currentWeather.country }}</p>
+        <div *ngIf="currentWeather" class="weather-card weather-hero-card">
+          <div class="weather-hero">
+            <div class="weather-hero-summary">
+              <div class="location-row">
+                <svg class="location-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                <div>
+                  <h2 class="location-name">{{ currentWeather.city }}</h2>
+                  <p class="location-country">{{ currentWeather.country }}</p>
+                </div>
+              </div>
+              <p class="weather-desc">{{ currentWeather.description | titlecase }}</p>
+            </div>
+
+            <div class="weather-hero-values">
+              <div class="temp-column">
+                <span class="temp-value">{{ currentWeather.temperature | number:'1.0-0' }}</span>
+                <span class="temp-unit">°C</span>
+              </div>
+              <div class="weather-icon-box" *ngIf="currentWeather.icon">
+                <img [src]="getWeatherIconUrl(currentWeather.icon)"
+                     [alt]="currentWeather.description"
+                     class="weather-icon-img" />
+              </div>
             </div>
           </div>
-          <div class="weather-icon-box" *ngIf="currentWeather.icon">
-            <img [src]="getWeatherIconUrl(currentWeather.icon)"
-                 [alt]="currentWeather.description"
-                 class="weather-icon-img" />
-          </div>
-        </div>
 
-        <div class="temp-row">
-          <span class="temp-value">{{ currentWeather.temperature | number:'1.0-0' }}</span>
-          <span class="temp-unit">°C</span>
-        </div>
-        <p class="weather-desc">{{ currentWeather.description | titlecase }}</p>
+          <div class="metrics-grid weather-metrics-grid">
+            <div class="metric metric-large">
+              <span class="metric-label">Sensação térmica</span>
+              <span class="metric-value">{{ currentWeather.feels_like | number:'1.0-0' }}°C</span>
+            </div>
+            <div class="metric metric-large">
+              <span class="metric-label">Humidade</span>
+              <span class="metric-value">{{ currentWeather.humidity }}%</span>
+            </div>
+            <div class="metric metric-large">
+              <span class="metric-label">Vento</span>
+              <span class="metric-value">{{ currentWeather.wind_speed | number:'1.1-1' }} m/s</span>
+            </div>
+            <div class="metric metric-large">
+              <span class="metric-label">Visibilidade</span>
+              <span class="metric-value">{{ currentWeather.visibility ? ((currentWeather.visibility / 1000) | number:'1.0-0') + ' km' : '—' }}</span>
+            </div>
+          </div>
 
-        <div class="metrics-grid">
-          <div class="metric">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
-            </svg>
-            <span class="metric-label">Sensação</span>
-            <span class="metric-value">{{ currentWeather.feels_like | number:'1.0-0' }}°C</span>
-          </div>
-          <div class="metric">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
-            </svg>
-            <span class="metric-label">Humidade</span>
-            <span class="metric-value">{{ currentWeather.humidity }}%</span>
-          </div>
-          <div class="metric">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-            </svg>
-            <span class="metric-label">Vento</span>
-            <span class="metric-value">{{ currentWeather.wind_speed | number:'1.1-1' }} m/s</span>
-          </div>
-          <div class="metric">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
-            </svg>
-            <span class="metric-label">Visibilidade</span>
-            <span class="metric-value">
-              {{ currentWeather.visibility ? ((currentWeather.visibility / 1000) | number:'1.0-0') + ' km' : '—' }}
-            </span>
+          <div class="forecast-preview" *ngIf="forecast.length > 0">
+            <h3 class="section-title">Previsão dos próximos dias</h3>
+            <div class="forecast-cards">
+              <div *ngFor="let day of forecast" class="forecast-card">
+                <span class="forecast-day">{{ day.day }}</span>
+                <img [src]="getWeatherIconUrl(day.icon)" [alt]="day.description" class="forecast-icon" />
+                <span class="forecast-temp">{{ day.temp_min | number:'1.0-0' }}° / {{ day.temp_max | number:'1.0-0' }}°</span>
+                <span class="forecast-desc">{{ day.description | titlecase }}</span>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
 
       <!-- Sem clima -->
       <div *ngIf="!currentWeather" class="empty-weather-card">

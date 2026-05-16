@@ -23,8 +23,24 @@ export class LanguageService {
   }
 
   private getSavedLanguage(): Language {
-    const saved = localStorage.getItem(this.STORAGE_KEY);
-    return (saved === 'en' || saved === 'pt') ? saved : 'pt';
+    const saved = localStorage.getItem(this.STORAGE_KEY) || localStorage.getItem('language');
+    if (saved === 'en' || saved === 'pt') {
+      return saved;
+    }
+
+    const user = localStorage.getItem('user');
+    if (user) {
+      try {
+        const parsed = JSON.parse(user);
+        if (parsed.preferred_language === 'en' || parsed.preferred_language === 'pt') {
+          return parsed.preferred_language;
+        }
+      } catch {
+        localStorage.removeItem('user');
+      }
+    }
+
+    return 'pt';
   }
 
   getCurrentLanguage(): Language {
@@ -33,6 +49,7 @@ export class LanguageService {
 
   setLanguage(lang: Language): void {
     localStorage.setItem(this.STORAGE_KEY, lang);
+    localStorage.setItem('language', lang);
     this.languageSubject.next(lang);
     this.setDocumentLanguage(lang);
   }
@@ -81,6 +98,9 @@ export class LanguageService {
       weather: 'Previsão',
       favorites: 'Favoritos',
       history: 'Histórico',
+      reports: 'Relatórios',
+      profile: 'Perfil',
+      admin: 'Admin',
       settings: 'Definições',
       logout: 'Sair'
     },
@@ -156,6 +176,7 @@ export class LanguageService {
     weather: {
       title: 'Previsão Meteorológica',
       subtitle: 'Pesquise o clima de qualquer cidade do mundo',
+      search: 'Pesquisar',
       searchPlaceholder: 'Pesquisar cidade... (ex: Lisboa, Porto, Londres)',
       searching: 'A pesquisar...',
       loadingData: 'A carregar dados meteorológicos...',
@@ -280,6 +301,9 @@ export class LanguageService {
       weather: 'Weather',
       favorites: 'Favorites',
       history: 'History',
+      reports: 'Reports',
+      profile: 'Profile',
+      admin: 'Admin',
       settings: 'Settings',
       logout: 'Logout'
     },
@@ -354,6 +378,7 @@ export class LanguageService {
     weather: {
       title: 'Weather Forecast',
       subtitle: 'Search weather for any city in the world',
+      search: 'Search',
       searchPlaceholder: 'Search city... (e.g., Lisbon, London, New York)',
       searching: 'Searching...',
       loadingData: 'Loading weather data...',

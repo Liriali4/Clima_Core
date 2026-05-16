@@ -1,0 +1,54 @@
+<div class="profile-page">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Perfil</h1>
+      <p class="page-subtitle">Dados da conta, preferências e segurança em um só lugar</p>
+    </div>
+  </div>
+
+  <div class="profile-grid">
+    <div class="profile-panel">
+      <div class="profile-card">
+        <div class="profile-avatar">{{ initial }}</div>
+        <div class="profile-info">
+          <h2>{{ currentUser?.username }}</h2>
+          <p>{{ currentUser?.email }}</p>
+          <span class="role-badge" [class.admin]="currentUser?.role === 'admin'">
+            {{ currentUser?.role === 'admin' ? 'Administrador' : 'Utilizador' }}
+          </span>
+        </div>
+      </div>
+
+      <div class="account-details">
+        <h3>Preferências da conta</h3>
+        <div class="detail-row">
+          <span>Idioma</span>
+          <button class="action-button" (click)="switchLanguage()">{{ currentLanguage === 'pt' ? 'PT' : 'EN' }}</button>
+        </div>
+        <div class="detail-row">
+          <span>Tema</span>
+          <button class="action-button" (click)="switchTheme()">{{ currentTheme === 'dark' ? 'Escuro' : 'Claro' }}</button>
+        </div>
+        <div class="detail-row">
+          <span>Conta</span>
+          <button class="action-button" (click)="togglePasswordForm()">Alterar palavra-passe</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="profile-panel">
+      <div class="section-card">
+        <h3>Identidade</h3>
+        <div class="section-row"><strong>Nome:</strong> {{ currentUser?.username }}</div>
+        <div class="section-row"><strong>Email:</strong> {{ currentUser?.email }}</div>
+        <div class="section-row"><strong>Papel:</strong> {{ currentUser?.role === 'admin' ? 'Administrador' : 'Utilizador' }}</div>
+        <div class="section-row"><strong>Membro desde:</strong> {{ currentUser?.created_at ? (currentUser.created_at | date:'d MMM y') : '—' }}</div>
+      </div>
+
+      <div class="section-card" *ngIf="showPasswordSection">
+        <h3>Segurança</h3>
+        <app-change-password></app-change-password>
+      </div>
+    </div>
+  </div>
+</div>

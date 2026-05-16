@@ -97,8 +97,4 @@ export class FavoritesComponent implements OnInit {
   viewWeather(location: string): void {
     this.router.navigate(['/weather'], { queryParams: { city: location } });
   }
-
-  exportCSV(): void {
-    this.favoriteService.exportCSV();
-  }
 }

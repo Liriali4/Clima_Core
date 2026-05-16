@@ -51,10 +51,6 @@ export class HistoryComponent implements OnInit {
     }
   }
 
-  exportCSV(): void {
-    this.historyService.exportCSV();
-  }
-
   searchAgain(location: string): void {
     this.router.navigate(['/weather'], { queryParams: { city: location } });
   }

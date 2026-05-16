@@ -35,6 +35,23 @@ class WeatherService {
         
         return $this->formatWeatherData($response);
     }
+
+    public function getCurrentWeatherByCoordinates($lat, $lon) {
+        $url = $this->baseUrl . '/weather?' . http_build_query([
+            'lat' => $lat,
+            'lon' => $lon,
+            'appid' => $this->apiKey,
+            'units' => 'metric'
+        ]);
+
+        $response = $this->makeRequest($url);
+
+        if (!$response) {
+            throw new Exception('Failed to fetch weather data');
+        }
+
+        return $this->formatWeatherData($response);
+    }
     
     /**
      * Get weather forecast for a city (5 day / 3 hour)
@@ -48,7 +65,7 @@ class WeatherService {
             'q' => $city,
             'appid' => $this->apiKey,
             'units' => 'metric',
-            'cnt' => $days * 8 // 8 data points per day (3-hour intervals)
+            'cnt' => min($days * 8, 40) // OpenWeather 5 day / 3 hour feed is capped at 40 points
         ]);
         
         $response = $this->makeRequest($url);
@@ -103,6 +120,8 @@ class WeatherService {
         return [
             'city' => $data['name'],
             'country' => $data['sys']['country'],
+            'lat' => isset($data['coord']['lat']) ? (float) $data['coord']['lat'] : null,
+            'lon' => isset($data['coord']['lon']) ? (float) $data['coord']['lon'] : null,
             'temperature' => round($data['main']['temp'], 1),
             'feels_like' => round($data['main']['feels_like'], 1),
             'temp_min' => round($data['main']['temp_min'], 1),

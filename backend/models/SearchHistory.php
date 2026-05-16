@@ -62,7 +62,8 @@ class SearchHistory {
             "DELETE FROM search_history WHERE id = ? AND user_id = ?"
         );
         
-        return $stmt->execute([$id, $userId]);
+        $stmt->execute([$id, $userId]);
+        return $stmt->rowCount() > 0;
     }
     
     public function deleteAll($userId) {

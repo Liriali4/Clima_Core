@@ -118,6 +118,35 @@
       </div>
     </div>
 
+    <div class="weekly-forecast" *ngIf="forecast.length > 0">
+      <div class="section-heading">
+        <h3>Previsao semanal</h3>
+        <span>{{ forecast.length }} dias</span>
+      </div>
+      <div class="weekly-grid">
+        <div class="weekly-card" *ngFor="let day of forecast">
+          <span class="weekly-day">{{ day.label }}</span>
+          <img [src]="getWeatherIcon(day.icon)" [alt]="day.description" class="weekly-icon" />
+          <span class="weekly-temp">{{ day.temp_min | number:'1.0-0' }} / {{ day.temp_max | number:'1.0-0' }} C</span>
+          <span class="weekly-pop">{{ (day.pop * 100) | number:'1.0-0' }}% chuva</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-panel" *ngIf="mapUrl">
+      <div class="section-heading">
+        <h3>Mapa da localizacao</h3>
+        <span>{{ weatherData.city }}</span>
+      </div>
+      <iframe
+        class="weather-map"
+        [src]="mapUrl"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        [title]="'Mapa de ' + weatherData.city">
+      </iframe>
+    </div>
+
     <!-- Grid de Detalhes Meteorológicos -->
     <div class="weather-details-grid">
       

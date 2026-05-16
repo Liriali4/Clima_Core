@@ -9,14 +9,14 @@ class AuthMiddleware {
     }
     
     public function handle() {
-        $headers = getallheaders();
+        $headers = array_change_key_case(getallheaders(), CASE_LOWER);
         
-        if (!isset($headers['Authorization'])) {
+        if (!isset($headers['authorization'])) {
             Response::error('No token provided', 401);
             exit;
         }
         
-        $token = str_replace('Bearer ', '', $headers['Authorization']);
+        $token = preg_replace('/^Bearer\s+/i', '', $headers['authorization']);
         
         try {
             $payload = $this->verifyToken($token);

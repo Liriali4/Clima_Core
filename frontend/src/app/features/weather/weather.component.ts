@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { WeatherService, WeatherData } from '../../core/services/weather.service';
 import { FavoriteService } from '../../core/services/favorite.service';
 import { HistoryService } from '../../core/services/history.service';
@@ -14,16 +15,19 @@ export class WeatherComponent implements OnInit {
   isLoading = false;
   errorMessage = '';
   searchCity = '';
-  defaultCity = 'Lisboa';
+  defaultCity = 'Luanda';
   isFavorite = false;
   favoriteId: number | null = null;
   favoriteLoading = false;
+  forecast: any[] = [];
+  mapUrl: SafeResourceUrl | null = null;
 
   constructor(
     private weatherService: WeatherService,
     private favoriteService: FavoriteService,
     private historyService: HistoryService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private sanitizer: DomSanitizer
   ) { }
 
   ngOnInit(): void {
@@ -48,6 +52,8 @@ export class WeatherComponent implements OnInit {
     this.isLoading = true;
     this.errorMessage = '';
     this.weatherData = null;
+    this.forecast = [];
+    this.mapUrl = null;
     this.isFavorite = false;
     this.favoriteId = null;
 
@@ -56,8 +62,10 @@ export class WeatherComponent implements OnInit {
         this.isLoading = false;
         if (response.success && response.data) {
           this.weatherData = response.data;
+          this.mapUrl = this.buildMapUrl(response.data);
           this.searchCity = '';
           this.checkIfFavorite(response.data.city);
+          this.loadForecast(response.data.city);
 
           // Auto-save to history
           this.historyService.addToHistory(city).subscribe({
@@ -71,6 +79,62 @@ export class WeatherComponent implements OnInit {
         console.error('Weather error:', error);
       }
     });
+  }
+
+  loadForecast(city: string): void {
+    this.weatherService.getForecast(city, 7).subscribe({
+      next: (response) => {
+        this.forecast = response.success && response.data
+          ? this.extractDailyForecast(response.data.forecast)
+          : [];
+      },
+      error: () => {
+        this.forecast = [];
+      }
+    });
+  }
+
+  buildMapUrl(weather: WeatherData): SafeResourceUrl | null {
+    if (weather.lat === null || weather.lon === null) {
+      return null;
+    }
+
+    const delta = 0.08;
+    const bbox = [
+      weather.lon - delta,
+      weather.lat - delta,
+      weather.lon + delta,
+      weather.lat + delta
+    ].join(',');
+    const url = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${weather.lat},${weather.lon}`;
+    return this.sanitizer.bypassSecurityTrustResourceUrl(url);
+  }
+
+  extractDailyForecast(forecastList: any[]): any[] {
+    const days: { [key: string]: any } = {};
+
+    forecastList.forEach(item => {
+      const date = new Date(item.dt * 1000);
+      const key = date.toISOString().slice(0, 10);
+
+      if (!days[key]) {
+        days[key] = {
+          date,
+          label: date.toLocaleDateString('pt-PT', { weekday: 'short', day: '2-digit', month: '2-digit' }),
+          temp_min: item.temp_min,
+          temp_max: item.temp_max,
+          pop: item.pop || 0,
+          description: item.description,
+          icon: item.icon
+        };
+      } else {
+        days[key].temp_min = Math.min(days[key].temp_min, item.temp_min);
+        days[key].temp_max = Math.max(days[key].temp_max, item.temp_max);
+        days[key].pop = Math.max(days[key].pop, item.pop || 0);
+      }
+    });
+
+    return Object.values(days).slice(0, 7);
   }
 
   checkIfFavorite(city: string): void {

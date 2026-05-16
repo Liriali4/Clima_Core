@@ -27,6 +27,7 @@ require_once 'models/User.php';
 require_once 'models/Favorite.php';
 require_once 'models/SearchHistory.php';
 require_once 'utils/Response.php';
+require_once 'utils/PdfGenerator.php';
 require_once 'middlewares/AuthMiddleware.php';
 
 // Get request method and URI

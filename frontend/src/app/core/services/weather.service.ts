@@ -5,6 +5,8 @@ import { ApiService } from './api.service';
 export interface WeatherData {
   city: string;
   country: string;
+  lat: number | null;
+  lon: number | null;
   temperature: number;
   feels_like: number;
   temp_min: number;
@@ -73,7 +75,7 @@ export class WeatherService {
     return this.apiService.get<WeatherResponse>(`/weather/current?lat=${lat}&lon=${lon}`);
   }
 
-  getForecast(city: string, days: number = 5): Observable<ForecastResponse> {
+  getForecast(city: string, days: number = 7): Observable<ForecastResponse> {
     return this.apiService.get<ForecastResponse>(`/weather/forecast?city=${encodeURIComponent(city)}&days=${days}`);
   }
 

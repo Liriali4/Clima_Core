@@ -40,6 +40,9 @@ function handleRoutes($method, $uri, $pdo) {
             if ($method === 'GET') {
                 $controller = new AuthController($pdo);
                 $controller->profile();
+            } elseif ($method === 'PUT') {
+                $controller = new AuthController($pdo);
+                $controller->updateProfile();
             }
             break;
         
@@ -106,21 +109,12 @@ function handleRoutes($method, $uri, $pdo) {
         // ========================================
         // PROTECTED ROUTES - EXPORT
         // ========================================
-        case '/api/export/favorites/csv':
-        case '/export/favorites/csv':
+        case '/api/export/report/pdf':
+        case '/export/report/pdf':
             requireAuth();
             if ($method === 'GET') {
                 $controller = new ExportController($pdo);
-                $controller->exportFavoritesCSV();
-            }
-            break;
-        
-        case '/api/export/history/csv':
-        case '/export/history/csv':
-            requireAuth();
-            if ($method === 'GET') {
-                $controller = new ExportController($pdo);
-                $controller->exportHistoryCSV();
+                $controller->exportWeatherReportPDF();
             }
             break;
 
@@ -171,8 +165,7 @@ function handleRoutes($method, $uri, $pdo) {
                         'GET /admin/users (protected, admin only)'
                     ],
                     'export' => [
-                        'GET /export/favorites/csv (protected)',
-                        'GET /export/history/csv (protected)'
+                        'GET /export/report/pdf?city=Luanda (protected)'
                     ]
                 ]
             ]);
@@ -182,26 +175,44 @@ function handleRoutes($method, $uri, $pdo) {
         // DELETE ROUTES (with ID)
         // ========================================
         default:
+            // Handle PUT /admin/users/:id/role
+            if (preg_match('#^/(?:api/)?admin/users/(\d+)/role$#', $uri, $matches)) {
+                requireAuth();
+                if ($method === 'PUT') {
+                    $controller = new AuthController($pdo);
+                    $controller->updateUserRole($matches[1]);
+                    return;
+                }
+            }
+            // Handle DELETE /admin/users/:id
+            if (preg_match('#^/(?:api/)?admin/users/(\d+)$#', $uri, $matches)) {
+                requireAuth();
+                if ($method === 'DELETE') {
+                    $controller = new AuthController($pdo);
+                    $controller->deleteUser($matches[1]);
+                    return;
+                }
+            }
             // Handle DELETE /favorites/:id
             if (preg_match('#^/(?:api/)?favorites/(\d+)$#', $uri, $matches)) {
                 requireAuth();
                 if ($method === 'DELETE') {
                     $controller = new FavoriteController($pdo);
                     $controller->destroy();
+                    return;
                 }
             }
             // Handle DELETE /history/:id
-            elseif (preg_match('#^/(?:api/)?history/(\d+)$#', $uri, $matches)) {
+            if (preg_match('#^/(?:api/)?history/(\d+)$#', $uri, $matches)) {
                 requireAuth();
                 if ($method === 'DELETE') {
                     $controller = new SearchHistoryController($pdo);
                     $controller->destroy();
+                    return;
                 }
             }
-            else {
-                http_response_code(404);
-                echo json_encode(['error' => 'Route not found']);
-            }
+            http_response_code(404);
+            echo json_encode(['error' => 'Route not found']);
             break;
     }
 }

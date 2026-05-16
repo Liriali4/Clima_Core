@@ -17,6 +17,8 @@ export class LayoutComponent implements OnInit {
   currentRoute = '';
   currentLanguage: Language = 'pt';
   isAdmin = false;
+  currentUser: any = null;
+  showProfileDropdown = false;
 
   constructor(
     private router: Router,
@@ -32,12 +34,14 @@ export class LayoutComponent implements OnInit {
     ).subscribe((event: any) => {
       this.currentRoute = event.url;
       this.showLayout = this.shouldShowLayout(event.url);
-      this.isAdmin = this.authService.getUser()?.role === 'admin';
+      this.currentUser = this.authService.getUser();
+      this.isAdmin = this.currentUser?.role === 'admin';
     });
 
     // Initial check
     this.showLayout = this.shouldShowLayout(this.router.url);
-    this.isAdmin = this.authService.getUser()?.role === 'admin';
+    this.currentUser = this.authService.getUser();
+    this.isAdmin = this.currentUser?.role === 'admin';
 
     // Subscribe to theme
     this.themeService.theme$.subscribe(theme => {
@@ -57,6 +61,14 @@ export class LayoutComponent implements OnInit {
 
   toggleSidebar(): void {
     this.isSidebarCollapsed = !this.isSidebarCollapsed;
+  }
+
+  toggleProfileDropdown(): void {
+    this.showProfileDropdown = !this.showProfileDropdown;
+  }
+
+  get userInitial(): string {
+    return this.currentUser?.username ? this.currentUser.username.charAt(0).toUpperCase() : '?';
   }
 
   toggleTheme(): void {

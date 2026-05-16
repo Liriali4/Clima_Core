@@ -22,6 +22,17 @@ export class ThemeService {
     if (saved === 'dark' || saved === 'light') {
       return saved;
     }
+    const user = localStorage.getItem('user');
+    if (user) {
+      try {
+        const parsed = JSON.parse(user);
+        if (parsed.preferred_theme === 'dark' || parsed.preferred_theme === 'light') {
+          return parsed.preferred_theme;
+        }
+      } catch {
+        localStorage.removeItem('user');
+      }
+    }
     // Check system preference
     if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
       return 'dark';
@@ -46,6 +57,7 @@ export class ThemeService {
 
   private applyTheme(theme: Theme): void {
     document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.classList.toggle('dark', theme === 'dark');
   }
 
   public isDarkMode(): boolean {

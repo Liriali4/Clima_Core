@@ -33,18 +33,4 @@ export class FavoriteService {
   removeFavorite(id: number): Observable<FavoriteResponse> {
     return this.apiService.delete<FavoriteResponse>(`/favorites/${id}`);
   }
-
-  exportCSV(): void {
-    this.apiService.download('/export/favorites/csv')
-      .subscribe(blob => {
-        const url = window.URL.createObjectURL(blob);
-        const anchor = document.createElement('a');
-        anchor.href = url;
-        anchor.download = `favorites_${new Date().toISOString().slice(0,10)}.csv`;
-        document.body.appendChild(anchor);
-        anchor.click();
-        document.body.removeChild(anchor);
-        window.URL.revokeObjectURL(url);
-      });
-  }
 }

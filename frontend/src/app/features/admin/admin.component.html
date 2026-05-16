@@ -84,7 +84,10 @@
             <th>Utilizador</th>
             <th>Email</th>
             <th>Papel</th>
+            <th>Estado</th>
+            <th>Ultimo acesso</th>
             <th>Registado em</th>
+            <th>Acoes</th>
           </tr>
         </thead>
         <tbody>
@@ -110,7 +113,19 @@
                 {{ user.role === 'admin' ? 'Admin' : 'Utilizador' }}
               </span>
             </td>
+            <td>
+              <span class="status-badge">{{ user.status || 'active' }}</span>
+            </td>
+            <td class="td-date">{{ user.last_login ? (user.last_login | date:'dd/MM/yyyy HH:mm') : 'Nunca' }}</td>
             <td class="td-date">{{ user.created_at | date:'dd/MM/yyyy' }}</td>
+            <td class="td-actions">
+              <button class="table-action" (click)="toggleRole(user)" [disabled]="isCurrentUser(user)">
+                {{ user.role === 'admin' ? 'Demover' : 'Promover' }}
+              </button>
+              <button class="table-action danger" (click)="deleteUser(user)" [disabled]="isCurrentUser(user)">
+                Eliminar
+              </button>
+            </td>
           </tr>
         </tbody>
       </table>
@@ -140,6 +155,10 @@
     </svg>
     <span>{{ error }}</span>
     <button (click)="loadUsers()">Tentar novamente</button>
+  </div>
+
+  <div *ngIf="actionMessage && !isLoading" class="success-banner">
+    {{ actionMessage }}
   </div>
 
 </div>

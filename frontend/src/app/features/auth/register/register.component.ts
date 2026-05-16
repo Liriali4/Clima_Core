@@ -84,6 +84,6 @@ export class RegisterComponent {
   }
 
   get passwordsMatch(): boolean {
-    return !this.registerForm.hasError('passwordMismatch');
+    return !this.registerForm.hasError('passwordsMismatch');
   }
 }

@@ -1,103 +1,123 @@
 <?php
-// Export controller
+require_once 'utils/PdfGenerator.php';
 
 class ExportController {
     private $pdo;
-    
+    private $weatherService;
+
     public function __construct($pdo) {
         $this->pdo = $pdo;
+        $this->weatherService = new WeatherService();
     }
-    
-    /**
-     * Export favorites to CSV
-     * GET /export/favorites/csv
-     */
-    public function exportFavoritesCSV() {
+
+    public function exportWeatherReportPDF() {
         try {
             $userId = AuthMiddleware::getUserId();
-            
+
             if (!$userId) {
                 Response::error('User not authenticated', 401);
                 return;
             }
-            
-            $favoriteModel = new Favorite($this->pdo);
-            $favorites = $favoriteModel->getByUser($userId);
-            
-            // Set headers for CSV download
-            header('Content-Type: text/csv; charset=utf-8');
-            header('Content-Disposition: attachment; filename="favorites_' . date('Y-m-d') . '.csv"');
-            
-            // Create output stream
-            $output = fopen('php://output', 'w');
-            
-            // Add BOM for Excel UTF-8 support
-            fprintf($output, chr(0xEF).chr(0xBB).chr(0xBF));
-            
-            // Add headers
-            fputcsv($output, ['ID', 'Location', 'Created At']);
-            
-            // Add data
-            foreach ($favorites as $favorite) {
-                fputcsv($output, [
-                    $favorite['id'],
-                    $favorite['location'],
-                    $favorite['created_at']
-                ]);
+
+            $city = isset($_GET['city']) ? trim($_GET['city']) : 'Luanda';
+            $city = $city === '' ? 'Luanda' : $city;
+
+            $currentWeather = $this->weatherService->getCurrentWeather($city);
+            $forecastData = $this->weatherService->getForecast($city, 7);
+            $dailyForecast = $this->buildDailyForecast($forecastData['forecast']);
+            $userModel = new User($this->pdo);
+            $user = $userModel->findById($userId);
+            $userName = $user ? $user['username'] : 'User';
+
+            $reportDate = date('d/m/Y H:i');
+            $fileName = 'weather_report_' . preg_replace('/[^A-Za-z0-9_-]/', '_', $city) . '_' . date('Ymd_His') . '.pdf';
+
+            $pdf = new PdfGenerator();
+            $pdf->setFontSize(20);
+            $pdf->setDrawColor(0.18, 0.29, 0.55);
+            $pdf->setFillColor(0.95, 0.96, 0.98);
+            $pdf->addRect(15, 20, 565, 30, true, false);
+            $pdf->setTextColor(0.13, 0.22, 0.5);
+            $pdf->setFontSize(22);
+            $pdf->addText(20, 32, 'Relatório Meteorológico');
+            $pdf->setFontSize(10);
+            $pdf->setTextColor(0.35, 0.4, 0.52);
+            $pdf->addText(20, 42, 'Gerado em: ' . $reportDate);
+            $pdf->addText(20, 52, 'Utilizador: ' . $userName);
+            $pdf->addText(20, 62, 'Local: ' . $currentWeather['city'] . ', ' . $currentWeather['country']);
+
+            $pdf->setTextColor(0.1, 0.14, 0.3);
+            $pdf->setFontSize(12);
+            $pdf->addText(320, 32, 'Condição: ' . ucfirst($currentWeather['description']));
+            $pdf->addText(320, 42, 'Temperatura: ' . number_format($currentWeather['temperature'], 1) . ' °C');
+            $pdf->addText(320, 52, 'Sensação térmica: ' . number_format($currentWeather['feels_like'], 1) . ' °C');
+            $pdf->addText(320, 62, 'Humidade: ' . $currentWeather['humidity'] . '%');
+            $pdf->addText(320, 72, 'Pressão: ' . $currentWeather['pressure'] . ' hPa');
+            $pdf->addText(320, 82, 'Vento: ' . number_format($currentWeather['wind_speed'], 1) . ' m/s');
+            $pdf->addText(320, 92, 'Visibilidade: ' . ($currentWeather['visibility'] ? number_format($currentWeather['visibility'] / 1000, 1) . ' km' : 'N/A'));
+            $pdf->addText(320, 102, 'Nascer do Sol: ' . date('H:i', $currentWeather['sunrise']));
+            $pdf->addText(320, 112, 'Pôr do Sol: ' . date('H:i', $currentWeather['sunset']));
+
+            $pdf->drawWeatherIcon($currentWeather['main'], 28, 90, 80);
+
+            $pdf->setDrawColor(0.78, 0.78, 0.82);
+            $pdf->addLine(15, 125, 580, 125);
+            $pdf->setFontSize(14);
+            $pdf->setTextColor(0.14, 0.18, 0.4);
+            $pdf->addText(20, 140, 'Previsão da Semana');
+
+            $headerY = 150;
+            $rowHeight = 20;
+            $columns = [20, 110, 230, 360, 460];
+
+            $pdf->setFontSize(10);
+            $pdf->setTextColor(0.1, 0.18, 0.36);
+            $pdf->addText($columns[0], $headerY, 'Dia');
+            $pdf->addText($columns[1], $headerY, 'Mín / Máx');
+            $pdf->addText($columns[2], $headerY, 'Condição');
+            $pdf->addText($columns[3], $headerY, 'Humidade');
+            $pdf->addText($columns[4], $headerY, 'Vento');
+
+            $currentY = $headerY + 16;
+            foreach ($dailyForecast as $item) {
+                $day = date('D, d/m', $item['dt']);
+                $pdf->addText($columns[0], $currentY, $day);
+                $pdf->addText($columns[1], $currentY, number_format($item['temp_min'], 1) . '° / ' . number_format($item['temp_max'], 1) . '°');
+                $pdf->addText($columns[2], $currentY, ucfirst($item['description']));
+                $pdf->addText($columns[3], $currentY, $item['humidity'] . '%');
+                $pdf->addText($columns[4], $currentY, number_format($item['wind_speed'], 1) . ' m/s');
+                $currentY += $rowHeight;
             }
-            
-            fclose($output);
-            exit;
-            
+
+            $pdf->setTextColor(0.32, 0.35, 0.42);
+            $pdf->setFontSize(10);
+            $pdf->addText(20, 780, 'Gerado por Weather Forecast Platform');
+            $pdf->addText(20, 790, 'Dados fornecidos por OpenWeatherMap');
+
+            $pdf->output($fileName);
+
         } catch (Exception $e) {
             Response::error($e->getMessage(), 500);
         }
     }
-    
-    /**
-     * Export search history to CSV
-     * GET /export/history/csv
-     */
-    public function exportHistoryCSV() {
-        try {
-            $userId = AuthMiddleware::getUserId();
-            
-            if (!$userId) {
-                Response::error('User not authenticated', 401);
-                return;
+
+    private function buildDailyForecast($items) {
+        $days = [];
+
+        foreach ($items as $item) {
+            $key = date('Y-m-d', $item['dt']);
+            if (!isset($days[$key])) {
+                $days[$key] = $item;
+            } else {
+                $days[$key]['temp_min'] = min($days[$key]['temp_min'], $item['temp_min']);
+                $days[$key]['temp_max'] = max($days[$key]['temp_max'], $item['temp_max']);
+                $days[$key]['humidity'] = max($days[$key]['humidity'], $item['humidity']);
+                $days[$key]['wind_speed'] = max($days[$key]['wind_speed'], $item['wind_speed']);
+                $days[$key]['pop'] = max($days[$key]['pop'], $item['pop']);
             }
-            
-            $historyModel = new SearchHistory($this->pdo);
-            $history = $historyModel->getByUser($userId, 1000); // Export all
-            
-            // Set headers for CSV download
-            header('Content-Type: text/csv; charset=utf-8');
-            header('Content-Disposition: attachment; filename="search_history_' . date('Y-m-d') . '.csv"');
-            
-            // Create output stream
-            $output = fopen('php://output', 'w');
-            
-            // Add BOM for Excel UTF-8 support
-            fprintf($output, chr(0xEF).chr(0xBB).chr(0xBF));
-            
-            // Add headers
-            fputcsv($output, ['ID', 'Query', 'Searched At']);
-            
-            // Add data
-            foreach ($history as $item) {
-                fputcsv($output, [
-                    $item['id'],
-                    $item['query'],
-                    $item['searched_at']
-                ]);
-            }
-            
-            fclose($output);
-            exit;
-            
-        } catch (Exception $e) {
-            Response::error($e->getMessage(), 500);
         }
+
+        return array_slice(array_values($days), 0, 7);
     }
 }
 ?>

@@ -1,0 +1,34 @@
+<div class="reports-page">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Relatórios</h1>
+      <p class="page-subtitle">Exporte relatórios meteorológicos premium em PDF para análise rápida e impressão.</p>
+    </div>
+  </div>
+
+  <div class="report-card">
+    <div class="report-section">
+      <label class="label">Cidade para relatório</label>
+      <input
+        type="text"
+        class="input"
+        [(ngModel)]="selectedCity"
+        placeholder="Luanda"
+      />
+    </div>
+
+    <div class="report-section report-actions">
+      <button class="btn-primary" (click)="exportPdf()" [disabled]="isLoading">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v4h16v-4M8 12l4 4 4-4M12 4v12"/>
+        </svg>
+        <span>{{ isLoading ? 'Gerando PDF...' : 'Exportar Relatório em PDF' }}</span>
+      </button>
+      <div class="report-note">O relatório inclui clima atual, detalhes de visibilidade, vento, e previsões da semana.</div>
+    </div>
+
+    <div class="status-banner" *ngIf="statusMessage">
+      {{ statusMessage }}
+    </div>
+  </div>
+</div>
