@@ -39,6 +39,16 @@ export class HistoryService {
   }
 
   exportCSV(): void {
-    window.open('http://localhost:8000/export/history/csv', '_blank');
+    this.apiService.download('/export/history/csv')
+      .subscribe(blob => {
+        const url = window.URL.createObjectURL(blob);
+        const anchor = document.createElement('a');
+        anchor.href = url;
+        anchor.download = `search_history_${new Date().toISOString().slice(0,10)}.csv`;
+        document.body.appendChild(anchor);
+        anchor.click();
+        document.body.removeChild(anchor);
+        window.URL.revokeObjectURL(url);
+      });
   }
 }
