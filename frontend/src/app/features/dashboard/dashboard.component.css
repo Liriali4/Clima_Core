@@ -86,7 +86,8 @@
   grid-template-columns: 1fr auto;
   gap: var(--space-6);
   padding: var(--space-6);
-  background: rgba(255,255,255,0.95);
+  background: var(--surface-primary);
+  border-bottom: 1px solid var(--border-primary);
 }
 
 .weather-hero-summary {
@@ -212,6 +213,71 @@
 .dashboard.clear-night .weather-card {
   background: linear-gradient(180deg, rgba(18,25,40,0.96), rgba(32,42,61,0.96));
   color: var(--text-inverse);
+}
+
+:host-context([data-theme="dark"]) .dashboard .weather-card,
+:host-context(.dark) .dashboard .weather-card,
+:host-context([data-theme="dark"]) .dashboard .weather-card.weather-hero-card,
+:host-context(.dark) .dashboard .weather-card.weather-hero-card,
+:host-context([data-theme="dark"]) .dashboard.clear-day .weather-card,
+:host-context(.dark) .dashboard.clear-day .weather-card,
+:host-context([data-theme="dark"]) .dashboard.clouds .weather-card,
+:host-context(.dark) .dashboard.clouds .weather-card,
+:host-context([data-theme="dark"]) .dashboard.mist .weather-card,
+:host-context(.dark) .dashboard.mist .weather-card,
+:host-context([data-theme="dark"]) .dashboard.rain .weather-card,
+:host-context(.dark) .dashboard.rain .weather-card,
+:host-context([data-theme="dark"]) .dashboard.thunderstorm .weather-card,
+:host-context(.dark) .dashboard.thunderstorm .weather-card,
+:host-context([data-theme="dark"]) .dashboard.sunset .weather-card,
+:host-context(.dark) .dashboard.sunset .weather-card {
+  background:
+    linear-gradient(135deg, rgba(37, 99, 235, 0.10), rgba(28, 26, 24, 0) 46%),
+    var(--surface-primary) !important;
+  border-color: var(--border-secondary) !important;
+  color: var(--text-primary);
+}
+
+:host-context([data-theme="dark"]) .dashboard .weather-hero,
+:host-context(.dark) .dashboard .weather-hero {
+  background:
+    linear-gradient(135deg, rgba(247, 243, 238, 0.04), rgba(37, 99, 235, 0.08)),
+    var(--surface-primary) !important;
+  border-bottom-color: var(--border-secondary) !important;
+}
+
+:host-context([data-theme="dark"]) .dashboard .weather-metrics-grid,
+:host-context(.dark) .dashboard .weather-metrics-grid,
+:host-context([data-theme="dark"]) .dashboard .metric-large,
+:host-context(.dark) .dashboard .metric-large,
+:host-context([data-theme="dark"]) .dashboard .forecast-preview,
+:host-context(.dark) .dashboard .forecast-preview,
+:host-context([data-theme="dark"]) .dashboard .forecast-card,
+:host-context(.dark) .dashboard .forecast-card,
+:host-context([data-theme="dark"]) .dashboard .weather-icon-box,
+:host-context(.dark) .dashboard .weather-icon-box {
+  background: var(--surface-secondary) !important;
+  border-color: var(--border-secondary) !important;
+}
+
+:host-context([data-theme="dark"]) .dashboard .section-title,
+:host-context(.dark) .dashboard .section-title,
+:host-context([data-theme="dark"]) .dashboard .forecast-day,
+:host-context(.dark) .dashboard .forecast-day,
+:host-context([data-theme="dark"]) .dashboard .forecast-temp,
+:host-context(.dark) .dashboard .forecast-temp {
+  color: var(--text-primary) !important;
+}
+
+:host-context([data-theme="dark"]) .dashboard .forecast-desc,
+:host-context(.dark) .dashboard .forecast-desc {
+  color: var(--text-secondary) !important;
+}
+
+:host-context([data-theme="dark"]) .dashboard .forecast-card:hover,
+:host-context(.dark) .dashboard .forecast-card:hover {
+  border-color: var(--border-secondary) !important;
+  box-shadow: var(--shadow-sm) !important;
 }
 
 .dashboard.sunset .weather-card {

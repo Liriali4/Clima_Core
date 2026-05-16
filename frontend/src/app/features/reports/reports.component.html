@@ -1,33 +1,51 @@
 <div class="reports-page">
   <div class="page-header">
     <div>
-      <h1 class="page-title">Relatórios</h1>
-      <p class="page-subtitle">Exporte relatórios meteorológicos premium em PDF para análise rápida e impressão.</p>
+      <h1 class="page-title">Relatorios</h1>
+      <p class="page-subtitle">Exporte relatorios meteorologicos em PDF com clima atual, metricas e previsao semanal.</p>
     </div>
   </div>
 
   <div class="report-card">
-    <div class="report-section">
-      <label class="label">Cidade para relatório</label>
-      <input
-        type="text"
-        class="input"
-        [(ngModel)]="selectedCity"
-        placeholder="Luanda"
-      />
+    <div class="report-summary">
+      <div>
+        <span class="eyebrow">Weather Intelligence</span>
+        <h2>Relatorio meteorologico profissional</h2>
+        <p>Documento pronto para partilha, impressao ou arquivo interno.</p>
+      </div>
+      <div class="format-badge">PDF</div>
     </div>
 
-    <div class="report-section report-actions">
-      <button class="btn-primary" (click)="exportPdf()" [disabled]="isLoading">
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <div class="report-controls">
+      <label class="field">
+        <span>Cidade para relatorio</span>
+        <input
+          type="text"
+          class="input"
+          [(ngModel)]="selectedCity"
+          placeholder="Luanda"
+          [disabled]="isLoading"
+          (keyup.enter)="exportPdf()"
+        />
+      </label>
+
+      <button class="btn-primary" (click)="exportPdf()" [disabled]="isLoading || !selectedCity.trim()">
+        <svg *ngIf="!isLoading" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v4h16v-4M8 12l4 4 4-4M12 4v12"/>
         </svg>
-        <span>{{ isLoading ? 'Gerando PDF...' : 'Exportar Relatório em PDF' }}</span>
+        <span class="button-spinner" *ngIf="isLoading"></span>
+        <span>{{ isLoading ? 'A gerar PDF...' : 'Exportar relatorio PDF' }}</span>
       </button>
-      <div class="report-note">O relatório inclui clima atual, detalhes de visibilidade, vento, e previsões da semana.</div>
     </div>
 
-    <div class="status-banner" *ngIf="statusMessage">
+    <div class="report-includes">
+      <div>Clima atual</div>
+      <div>Metricas estruturadas</div>
+      <div>Previsao semanal</div>
+      <div>Cabecalho com utilizador e data</div>
+    </div>
+
+    <div class="status-banner" [class.error]="statusType === 'error'" *ngIf="statusMessage">
       {{ statusMessage }}
     </div>
   </div>

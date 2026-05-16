@@ -10,17 +10,28 @@ export class ReportsComponent {
   selectedCity = 'Luanda';
   isLoading = false;
   statusMessage = '';
+  statusType: 'success' | 'error' | '' = '';
 
   constructor(private apiService: ApiService) { }
 
   exportPdf(): void {
+    const city = this.selectedCity.trim() || 'Luanda';
+    if (!city || this.isLoading) return;
+
     this.isLoading = true;
     this.statusMessage = '';
-    const city = this.selectedCity.trim() || 'Luanda';
+    this.statusType = '';
 
     this.apiService.download(`/export/report/pdf?city=${encodeURIComponent(city)}`)
       .subscribe({
         next: (blob: Blob) => {
+          if (blob.type.includes('application/json')) {
+            this.isLoading = false;
+            this.statusType = 'error';
+            this.statusMessage = 'Nao foi possivel gerar o PDF. Verifique a cidade e tente novamente.';
+            return;
+          }
+
           const url = window.URL.createObjectURL(blob);
           const anchor = document.createElement('a');
           anchor.href = url;
@@ -30,11 +41,13 @@ export class ReportsComponent {
           document.body.removeChild(anchor);
           window.URL.revokeObjectURL(url);
           this.isLoading = false;
-          this.statusMessage = 'Relatório gerado com sucesso.';
+          this.statusType = 'success';
+          this.statusMessage = 'Relatorio gerado com sucesso.';
         },
         error: () => {
           this.isLoading = false;
-          this.statusMessage = 'Falha ao gerar relatório. Tente novamente.';
+          this.statusType = 'error';
+          this.statusMessage = 'Falha ao gerar relatorio. Tente novamente.';
         }
       });
   }
